@@ -383,7 +383,7 @@
 
     .hero-stats-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -974,9 +974,96 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
+    .video-row-card {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
     .video-row-card:hover {
       border-color: var(--border-strong);
       box-shadow: var(--shadow-card);
+    }
+
+    .video-row-card.selected {
+      border-color: var(--theme-accent, var(--navy));
+      background: var(--navy-soft);
+    }
+
+    .select-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: 6px;
+      color: #ffffff;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .select-circle.checked {
+      background: var(--theme-accent, var(--navy));
+      border-color: var(--theme-accent, var(--navy));
+      transform: scale(1.06);
+    }
+
+    .selection-bar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 12px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(calc(100% - 24px), 680px);
+      z-index: 60;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: fadeSlide 0.18s ease;
+    }
+
+    .selection-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .selection-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .selection-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    body.dark-mode .selection-bar {
+      background: #1a1a22;
+      border-color: #363646;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    body.dark-mode .video-row-card.selected {
+      background: var(--navy-soft);
+      border-color: var(--theme-accent, #f5f5f7);
+    }
+
+    body.dark-mode .select-circle.checked {
+      color: #0a0a0c;
     }
 
     .video-row-icon {
@@ -1650,8 +1737,101 @@
       height: 40px;
       border-radius: 50%;
       border: 3px solid #e2e8f0;
-      border-top-color: var(--navy);
+      border-top-color: var(--theme-accent, var(--navy));
       animation: spin 0.75s linear infinite;
+    }
+
+    body.dark-mode .spinner {
+      border-color: rgba(255, 255, 255, 0.14);
+      border-top-color: var(--theme-accent, #f5f5f7);
+    }
+
+    /* Circular 1–100% Upload Progress Card on Home Page */
+    .vault-banner {
+      margin-top: 0;
+    }
+
+    .upload-circle-card {
+      margin-top: 16px;
+      padding: 26px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .upload-circle-wrap {
+      width: 116px;
+      height: 116px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-circle-svg {
+      width: 116px;
+      height: 116px;
+      transform: rotate(-90deg);
+    }
+
+    .upload-circle-track {
+      fill: none;
+      stroke: var(--border-hairline);
+      stroke-width: 8;
+    }
+
+    .upload-circle-arc {
+      fill: none;
+      stroke: var(--theme-accent, var(--navy));
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.14s linear;
+    }
+
+    .upload-circle-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .upload-circle-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .upload-circle-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 300px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.dark-mode .upload-circle-track {
+      stroke: rgba(255, 255, 255, 0.12);
+    }
+
+    body.dark-mode .upload-circle-arc {
+      stroke: var(--theme-accent, #f5f5f7);
     }
 
     @keyframes spin {
@@ -1762,7 +1942,7 @@
         grid-template-columns: 1fr;
       }
       .hero-stats-row {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .form-grid-2 {
         grid-template-columns: 1fr;
@@ -2018,6 +2198,371 @@
       box-shadow: 0 0 0 3px rgba(245, 245, 247, 0.08);
     }
 
+    /* Clickable Settings Row (for separate Themes page) */
+    .settings-row-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+      background: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .settings-row-link:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .settings-row-link:hover .settings-row-title {
+      color: var(--navy);
+    }
+
+    .settings-link-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.16);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Themes Page Grid & Cards */
+    .themes-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .themes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .theme-card {
+      width: 100%;
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .theme-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-card.active {
+      border-color: var(--navy);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    body.dark-mode .theme-card.active {
+      border-color: var(--theme-accent, #f5f5f7);
+    }
+
+    .theme-preview {
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .theme-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .theme-preview-bar {
+      height: 8px;
+      border-radius: 999px;
+      width: 55%;
+    }
+
+    .theme-preview-pill {
+      height: 18px;
+      width: 46px;
+      border-radius: 6px;
+    }
+
+    .theme-preview-card {
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+    }
+
+    .theme-preview-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .theme-preview-line {
+      height: 6px;
+      border-radius: 999px;
+      flex: 1;
+      opacity: 0.45;
+    }
+
+    .theme-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .theme-card-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .theme-card-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .theme-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .theme-card.active .theme-check {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    body.dark-mode .theme-card.active .theme-check {
+      background: var(--theme-accent, #f5f5f7);
+      border-color: var(--theme-accent, #f5f5f7);
+      color: #0a0a0c;
+    }
+
+    /* Color Theme Tokens — Light Mode */
+    body[data-theme="emerald"] {
+      --bg-page: #f2f7f5;
+      --navy: #065f46;
+      --navy-hover: #047857;
+      --navy-active: #064e3b;
+      --navy-soft: #ecfdf5;
+      --border-hairline: #d6e6df;
+      --border-strong: #b6d3c6;
+      --theme-accent: #10b981;
+    }
+    body[data-theme="emerald"] .vault-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      box-shadow: 0 12px 30px rgba(6, 78, 59, 0.24);
+    }
+    body[data-theme="emerald"] .storage-bar-fill,
+    body[data-theme="emerald"] .progress-fill {
+      background: linear-gradient(90deg, #065f46, #10b981);
+    }
+
+    body[data-theme="indigo"] {
+      --bg-page: #f3f4fb;
+      --navy: #3730a3;
+      --navy-hover: #4338ca;
+      --navy-active: #312e81;
+      --navy-soft: #eef2ff;
+      --border-hairline: #dde1f3;
+      --border-strong: #c3caf0;
+      --theme-accent: #6366f1;
+    }
+    body[data-theme="indigo"] .vault-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%);
+      box-shadow: 0 12px 30px rgba(49, 46, 129, 0.24);
+    }
+    body[data-theme="indigo"] .storage-bar-fill,
+    body[data-theme="indigo"] .progress-fill {
+      background: linear-gradient(90deg, #3730a3, #6366f1);
+    }
+
+    body[data-theme="amber"] {
+      --bg-page: #faf6f0;
+      --navy: #92400e;
+      --navy-hover: #b45309;
+      --navy-active: #78350f;
+      --navy-soft: #fffbeb;
+      --border-hairline: #ece2d4;
+      --border-strong: #dfd0b8;
+      --theme-accent: #f59e0b;
+    }
+    body[data-theme="amber"] .vault-banner {
+      background: linear-gradient(135deg, #451a03 0%, #92400e 100%);
+      box-shadow: 0 12px 30px rgba(120, 53, 15, 0.24);
+    }
+    body[data-theme="amber"] .storage-bar-fill,
+    body[data-theme="amber"] .progress-fill {
+      background: linear-gradient(90deg, #92400e, #f59e0b);
+    }
+
+    /* Color Theme Tokens — Dark Mode Overrides */
+    body.dark-mode[data-theme="navy"] {
+      --theme-accent: #60a5fa;
+    }
+
+    body.dark-mode[data-theme="emerald"] {
+      --bg-page: #080d0b;
+      --surface: #111815;
+      --surface-subtle: #16211d;
+      --surface-muted: #1b2823;
+      --border-hairline: #22332c;
+      --border-strong: #2f473d;
+      --navy: #ecfdf5;
+      --navy-soft: #1a2d26;
+      --theme-accent: #34d399;
+      background: #080d0b;
+    }
+    body.dark-mode[data-theme="emerald"] .btn-yellow {
+      background: #10b981;
+      color: #052e16;
+    }
+    body.dark-mode[data-theme="emerald"] .btn-yellow:hover {
+      background: #34d399;
+    }
+    body.dark-mode[data-theme="emerald"] .vault-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #0f1f1a 100%);
+      border-color: #1f4d3b;
+    }
+    body.dark-mode[data-theme="emerald"] .storage-bar-fill,
+    body.dark-mode[data-theme="emerald"] .progress-fill {
+      background: linear-gradient(90deg, #10b981, #6ee7b7);
+    }
+    body.dark-mode[data-theme="emerald"] .tab-btn.active .tab-count {
+      background: #10b981;
+      color: #052e16;
+    }
+    body.dark-mode[data-theme="emerald"] .nav-item.active {
+      background: #162620;
+      color: #6ee7b7;
+    }
+
+    body.dark-mode[data-theme="indigo"] {
+      --bg-page: #090910;
+      --surface: #12121f;
+      --surface-subtle: #19192a;
+      --surface-muted: #202036;
+      --border-hairline: #272742;
+      --border-strong: #37375c;
+      --navy: #eef2ff;
+      --navy-soft: #1e1e38;
+      --theme-accent: #818cf8;
+      background: #090910;
+    }
+    body.dark-mode[data-theme="indigo"] .btn-yellow {
+      background: #6366f1;
+      color: #ffffff;
+    }
+    body.dark-mode[data-theme="indigo"] .btn-yellow:hover {
+      background: #818cf8;
+    }
+    body.dark-mode[data-theme="indigo"] .vault-banner {
+      background: linear-gradient(135deg, #312e81 0%, #141428 100%);
+      border-color: #3c3a7a;
+    }
+    body.dark-mode[data-theme="indigo"] .storage-bar-fill,
+    body.dark-mode[data-theme="indigo"] .progress-fill {
+      background: linear-gradient(90deg, #6366f1, #a5b4fc);
+    }
+    body.dark-mode[data-theme="indigo"] .tab-btn.active .tab-count {
+      background: #6366f1;
+      color: #ffffff;
+    }
+    body.dark-mode[data-theme="indigo"] .nav-item.active {
+      background: #1c1c35;
+      color: #a5b4fc;
+    }
+
+    body.dark-mode[data-theme="amber"] {
+      --bg-page: #0d0a07;
+      --surface: #19140f;
+      --surface-subtle: #231c15;
+      --surface-muted: #2b2219;
+      --border-hairline: #362b20;
+      --border-strong: #4a3b2c;
+      --navy: #fffbeb;
+      --navy-soft: #2a2016;
+      --theme-accent: #fbbf24;
+      background: #0d0a07;
+    }
+    body.dark-mode[data-theme="amber"] .btn-yellow {
+      background: #f59e0b;
+      color: #271303;
+    }
+    body.dark-mode[data-theme="amber"] .btn-yellow:hover {
+      background: #fbbf24;
+    }
+    body.dark-mode[data-theme="amber"] .vault-banner {
+      background: linear-gradient(135deg, #78350f 0%, #1c140e 100%);
+      border-color: #5c3a1f;
+    }
+    body.dark-mode[data-theme="amber"] .storage-bar-fill,
+    body.dark-mode[data-theme="amber"] .progress-fill {
+      background: linear-gradient(90deg, #d97706, #fde68a);
+    }
+    body.dark-mode[data-theme="amber"] .tab-btn.active .tab-count {
+      background: #f59e0b;
+      color: #271303;
+    }
+    body.dark-mode[data-theme="amber"] .nav-item.active {
+      background: #271e15;
+      color: #fcd34d;
+    }
+    body.dark-mode[data-theme="amber"] .switch input:checked + .slider {
+      background: #f59e0b;
+    }
+    body.dark-mode[data-theme="indigo"] .switch input:checked + .slider {
+      background: #6366f1;
+    }
+
   </style>
 </head>
 <body>
@@ -2070,47 +2615,6 @@
 
       <!-- HOME SCREEN -->
       <section id="screenHome" class="screen active">
-        <div class="storage-card hero-panel">
-          <div class="hero-top">
-            <div>
-              <h1 class="hero-heading">Your Private Local Vault</h1>
-              <p class="hero-desc">Save original-quality photos, videos, documents, private contacts and notes securely on your device.</p>
-            </div>
-            <button class="btn-yellow" id="homeAddFilesBtn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-              Add Files
-            </button>
-          </div>
-
-          <div class="hero-stats-row">
-            <div class="mini-stat">
-              <span class="mini-stat-label">Total Files</span>
-              <span class="mini-stat-val" id="homeTotalFiles">0</span>
-            </div>
-            <div class="mini-stat">
-              <span class="mini-stat-label">Local Used</span>
-              <span class="mini-stat-val" id="homeTotalSize">0 B</span>
-            </div>
-            <div class="mini-stat">
-              <span class="mini-stat-label">Security</span>
-              <span class="mini-stat-val" id="homeSecurityStatus">Unlocked</span>
-            </div>
-          </div>
-
-          <div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:6px;">
-              <span>Browser IndexedDB Storage Usage</span>
-              <span id="homeQuotaText">Calculating...</span>
-            </div>
-            <div class="storage-bar-track">
-              <div class="storage-bar-fill" id="homeQuotaFill"></div>
-            </div>
-          </div>
-        </div>
-
         <div class="vault-banner">
           <div class="vault-banner-left">
             <div class="vault-banner-icon">
@@ -2135,6 +2639,8 @@
             Open Vault
           </button>
         </div>
+
+
       </section>
 
       <!-- STORAGE SCREEN -->
@@ -2176,6 +2682,20 @@
             <option value="name">Name (A–Z)</option>
             <option value="size">Largest first</option>
           </select>
+        </div>
+
+        <div class="upload-circle-card hidden" id="storageUploadCircleCard" role="status" aria-live="polite" style="margin-top:0;margin-bottom:14px;">
+          <div class="upload-circle-wrap">
+            <svg class="upload-circle-svg" viewBox="0 0 120 120">
+              <circle class="upload-circle-track" cx="60" cy="60" r="50"></circle>
+              <circle class="upload-circle-arc" id="storageUploadCircleArc" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+            </svg>
+            <span class="upload-circle-pct" id="storageUploadCirclePct">1%</span>
+          </div>
+          <div>
+            <p class="upload-circle-title" id="storageUploadCircleTitle">Uploading...</p>
+            <p class="upload-circle-sub" id="storageUploadCircleSub"></p>
+          </div>
         </div>
 
         <div id="storageFileGrid" class="file-grid"></div>
@@ -2239,6 +2759,20 @@
             </label>
           </div>
 
+          <button type="button" class="settings-row-link" id="openThemesPageBtn" aria-label="Open Theme Selector">
+            <div class="settings-row-info">
+              <p class="settings-row-title" id="setThemeTitle">Theme</p>
+              <p class="settings-row-desc" id="setThemeDesc">Choose an accent color theme for the app.</p>
+            </div>
+            <span class="settings-link-meta">
+              <span class="theme-dot" id="currentThemeDot" style="background:#112240;"></span>
+              <span id="currentThemeName">Classic Navy</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </button>
+
           <div class="settings-row">
             <div class="settings-row-info">
               <p class="settings-row-title" id="setLangTitle">Language</p>
@@ -2252,8 +2786,58 @@
         </div>
       </section>
 
+      <!-- THEMES SCREEN (SEPARATE PAGE) -->
+      <section id="screenThemes" class="screen">
+        <div class="themes-header">
+          <button type="button" class="icon-btn" id="themesBackBtn" aria-label="Back to Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <div>
+            <h1 class="section-title" id="themesScreenHeading" style="font-size:18px;">Themes</h1>
+            <span id="themesScreenSub" style="font-size:12px;color:var(--text-muted);">Select a theme style for Personal Store</span>
+          </div>
+        </div>
+
+        <div id="themesGrid" class="themes-grid"></div>
+      </section>
+
     </div>
   </main>
+
+  <!-- Floating Multi-Select Action Bar -->
+  <div id="selectionActionBar" class="selection-bar hidden" role="toolbar" aria-label="Selected file actions">
+    <div class="selection-bar-left">
+      <button type="button" class="icon-btn" id="selCancelBtn" style="width:32px;height:32px;" aria-label="Cancel selection">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="selection-count" id="selCountText">0 selected</span>
+      <button type="button" class="btn-ghost btn-sm" id="selAllBtn" style="padding:5px 9px;font-size:11px;">All</button>
+    </div>
+    <div class="selection-bar-actions">
+      <button type="button" class="btn-yellow btn-sm" id="selShareBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span id="selShareLabel">Share</span>
+      </button>
+      <button type="button" class="btn-danger btn-sm" id="selDeleteBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+        </svg>
+        <span id="selDeleteLabel">Delete</span>
+      </button>
+    </div>
+  </div>
 
   <!-- Fixed Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Bottom Navigation">
@@ -2354,6 +2938,7 @@
         passwordRecord: null, // { salt, hash, iterations, algo }
         lockOnLaunch: false,
         theme: 'light',
+        colorTheme: 'navy',
         lang: 'en',
         firebaseConfig: null,
         firebaseReady: false,
@@ -2362,7 +2947,9 @@
         objectUrls: new Map(), // fileId -> objectURL
         viewerList: [],
         viewerIndex: -1,
-        cloudBusy: false
+        cloudBusy: false,
+        selectionMode: false,
+        selectedIds: new Set()
       };
 
       /* =====================================================================
@@ -2618,7 +3205,7 @@
       }
 
       async function reloadStateFromDB() {
-        const [files, contacts, notes, pwd, lockOnLaunch, fbConfig, lastBackup, theme, lang] = await Promise.all([
+        const [files, contacts, notes, pwd, lockOnLaunch, fbConfig, lastBackup, theme, colorTheme, lang] = await Promise.all([
           dbGetAll(STORES.FILES),
           dbGetAll(STORES.CONTACTS),
           dbGetAll(STORES.NOTES),
@@ -2627,6 +3214,7 @@
           getMeta('firebaseConfig', null),
           getMeta('lastBackupAt', null),
           getMeta('theme', 'light'),
+          getMeta('colorTheme', 'navy'),
           getMeta('lang', 'en')
         ]);
         state.files = files;
@@ -2637,6 +3225,7 @@
         state.firebaseConfig = fbConfig;
         state.lastBackupAt = lastBackup;
         state.theme = theme === 'dark' ? 'dark' : 'light';
+        state.colorTheme = ['navy', 'emerald', 'indigo', 'amber'].includes(colorTheme) ? colorTheme : 'navy';
         state.lang = lang === 'hi' ? 'hi' : 'en';
       }
 
@@ -2745,19 +3334,26 @@
        * NAVIGATION & ANDROID HARDWARE BACK SUPPORT
        * ===================================================================== */
       function switchScreen(screenName, { pushHistory = true } = {}) {
+        if (screenName !== 'storage' && state.selectionMode) {
+          exitSelectionMode(false);
+        }
         state.screen = screenName;
         document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
         const map = {
           home: 'screenHome',
           storage: 'screenStorage',
           private: 'screenPrivate',
-          settings: 'screenSettings'
+          settings: 'screenSettings',
+          themes: 'screenThemes'
         };
         const target = $(map[screenName] || 'screenHome');
         if (target) target.classList.add('active');
 
         document.querySelectorAll('.nav-item').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.nav === screenName || (screenName === 'private' && btn.dataset.nav === 'home'));
+          const isMatch = btn.dataset.nav === screenName
+            || (screenName === 'private' && btn.dataset.nav === 'home')
+            || (screenName === 'themes' && btn.dataset.nav === 'settings');
+          btn.classList.toggle('active', isMatch);
         });
 
         if (pushHistory) {
@@ -2785,7 +3381,7 @@
           switchScreen('home', { pushHistory: false });
           return;
         }
-        if (['home', 'storage', 'settings', 'private'].includes(hash)) {
+        if (['home', 'storage', 'settings', 'private', 'themes'].includes(hash)) {
           switchScreen(hash, { pushHistory: false });
         } else {
           switchScreen('home', { pushHistory: false });
@@ -2810,37 +3406,9 @@
         return stats;
       }
 
-      async function updateStorageQuotaUI() {
-        const totalLocal = state.files.reduce((acc, f) => acc + Number(f.size || 0), 0);
-        try {
-          if (navigator.storage && navigator.storage.estimate) {
-            const est = await navigator.storage.estimate();
-            const quota = est.quota || 0;
-            const used = est.usage || totalLocal;
-            const pct = quota > 0 ? Math.min(100, (used / quota) * 100) : 0;
-            $('homeQuotaText').textContent = quota > 0
-              ? `${formatBytes(used)} of ${formatBytes(quota)}`
-              : `${formatBytes(totalLocal)} used`;
-            $('homeQuotaFill').style.width = `${Math.max(pct, totalLocal > 0 ? 2 : 0)}%`;
-            return;
-          }
-        } catch {}
-        $('homeQuotaText').textContent = `${formatBytes(totalLocal)} used locally`;
-        $('homeQuotaFill').style.width = totalLocal > 0 ? '12%' : '0%';
-      }
+
 
       function renderHome() {
-        const stats = getCategoryStats();
-        const totalFiles = state.files.length;
-        const totalSize = stats.photos.size + stats.videos.size + stats.documents.size;
-
-        $('homeTotalFiles').textContent = String(totalFiles);
-        $('homeTotalSize').textContent = formatBytes(totalSize);
-        $('homeSecurityStatus').textContent = state.passwordRecord ? 'Protected' : 'No Lock';
-        $('homeSecurityStatus').style.color = state.passwordRecord ? '#15803d' : '#b45309';
-
-
-
         const privPill = $('homePrivateStatusPill');
         if (privPill) {
           if (state.passwordRecord) {
@@ -2852,8 +3420,6 @@
           }
         }
         $('headerLockBtn').classList.toggle('lock-active', Boolean(state.passwordRecord));
-
-        updateStorageQuotaUI();
       }
 
       function renderStorage() {
@@ -2902,6 +3468,8 @@
           `;
           const eb = grid.querySelector('#emptyUploadBtn');
           if (eb) eb.addEventListener('click', () => triggerFilePicker(state.storageTab));
+          if (state.selectionMode) exitSelectionMode(false);
+          else updateSelectionBar();
           return;
         }
 
@@ -2912,6 +3480,7 @@
           const isDocTab = state.storageTab === 'documents';
           grid.innerHTML = items.map((file, idx) => {
             const isLocked = Boolean(file.lock && file.lock.hash);
+            const isSelected = state.selectedIds.has(file.id);
             const fallbackPrefix = isPhotoTab ? 'image' : isDocTab ? 'application' : 'video';
             const mimeLabel = file.type && file.type.includes('/') ? file.type : `${fallbackPrefix}/${getFileExtension(file.name).toLowerCase()}`;
             const iconSvg = isPhotoTab
@@ -2920,19 +3489,11 @@
                 ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`
                 : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>`;
             const titleAttr = isPhotoTab ? 'View Photo' : isDocTab ? 'Open Document' : 'Play Video';
-            return `
-              <article class="video-row-card" data-file-id="${escapeHtml(file.id)}">
-                <div class="video-row-icon" data-action="view" data-index="${idx}" title="${titleAttr}">
-                  ${iconSvg}
-                </div>
-                <div class="video-row-info" data-action="view" data-index="${idx}">
-                  <p class="video-row-title" title="${escapeHtml(file.name)}">
-                    <span class="video-row-title-text">${escapeHtml(file.name)}</span>
-                    ${isLocked ? `<span class="video-row-lock-ico" title="Password Protected"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>` : ''}
-                  </p>
-                  <p class="video-row-meta">${escapeHtml(mimeLabel)} • ${formatBytes(file.size)}</p>
-                </div>
-                <div class="video-row-actions">
+            const rightHtml = state.selectionMode
+              ? `<button type="button" class="select-circle${isSelected ? ' checked' : ''}" data-action="toggle-select" data-id="${escapeHtml(file.id)}" aria-label="Select file" aria-pressed="${isSelected}">
+                  ${isSelected ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                </button>`
+              : `<div class="video-row-actions">
                   <button class="video-row-btn" data-action="view" data-index="${idx}" title="View" aria-label="View">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -2946,10 +3507,24 @@
                       <circle cx="12" cy="19" r="1.9"></circle>
                     </svg>
                   </button>
+                </div>`;
+            return `
+              <article class="video-row-card${isSelected ? ' selected' : ''}" data-file-id="${escapeHtml(file.id)}">
+                <div class="video-row-icon" data-action="view" data-index="${idx}" title="${titleAttr}">
+                  ${iconSvg}
                 </div>
+                <div class="video-row-info" data-action="view" data-index="${idx}">
+                  <p class="video-row-title" title="${escapeHtml(file.name)}">
+                    <span class="video-row-title-text">${escapeHtml(file.name)}</span>
+                    ${isLocked ? `<span class="video-row-lock-ico" title="Password Protected"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>` : ''}
+                  </p>
+                  <p class="video-row-meta">${escapeHtml(mimeLabel)} • ${formatBytes(file.size)}</p>
+                </div>
+                ${rightHtml}
               </article>
             `;
           }).join('');
+          updateSelectionBar();
           return;
         }
         grid.innerHTML = items.map((file, idx) => {
@@ -3118,6 +3693,12 @@
           setScreenHeading: 'Settings',
           setDarkTitle: 'Dark Mode',
           setDarkDesc: 'Switch between light mode and dark mode.',
+          setThemeTitle: 'Theme',
+          setThemeDesc: 'Choose an accent color theme for the app.',
+          themesScreenHeading: 'Themes',
+          themesScreenSub: 'Select a theme style for Personal Store',
+          loaderReady: 'Loading Ready',
+          loaderSub: 'Upload files anytime',
           setLangTitle: 'Language',
           setLangDesc: 'Choose your preferred app language.',
           setPwdTitle: 'Application Password',
@@ -3145,6 +3726,12 @@
           setScreenHeading: 'सेटिंग्स',
           setDarkTitle: 'डार्क मोड',
           setDarkDesc: 'लाइट मोड और डार्क मोड के बीच स्विच करें।',
+          setThemeTitle: 'थीम',
+          setThemeDesc: 'ऐप के लिए अपनी पसंदीदा रंग थीम चुनें।',
+          themesScreenHeading: 'थीम चुनें',
+          themesScreenSub: 'Personal Store के लिए एक थीम स्टाइल चुनें',
+          loaderReady: 'लोडिंग तैयार है',
+          loaderSub: 'जब चाहें फ़ाइलें अपलोड करें',
           setLangTitle: 'भाषा (Language)',
           setLangDesc: 'अपनी पसंदीदा ऐप भाषा चुनें।',
           setPwdTitle: 'ऐप पासवर्ड',
@@ -3162,12 +3749,114 @@
         }
       };
 
+      const THEME_OPTIONS = [
+        {
+          id: 'navy',
+          nameEn: 'Classic Navy',
+          nameHi: 'क्लासिक नेवी',
+          descEn: 'Clean Oxford navy & crisp slate',
+          descHi: 'साफ़ नेवी ब्लू और मॉडर्न स्लेट',
+          dot: '#112240',
+          previewBg: '#f5f6f8',
+          previewCard: '#ffffff',
+          previewAccent: '#112240',
+          previewSoft: '#e2e8f0'
+        },
+        {
+          id: 'emerald',
+          nameEn: 'Emerald Forest',
+          nameHi: 'एमराल्ड फ़ॉरेस्ट',
+          descEn: 'Fresh deep green & soft mint',
+          descHi: 'गहरा हरा और शांत मिंट स्टाइल',
+          dot: '#065f46',
+          previewBg: '#f2f7f5',
+          previewCard: '#ffffff',
+          previewAccent: '#065f46',
+          previewSoft: '#d1fae5'
+        },
+        {
+          id: 'indigo',
+          nameEn: 'Royal Indigo',
+          nameHi: 'रॉयल इंडिगो',
+          descEn: 'Rich indigo & cool violet tint',
+          descHi: 'गहरा इंडिगो और आकर्षक बैंगनी रंग',
+          dot: '#3730a3',
+          previewBg: '#f3f4fb',
+          previewCard: '#ffffff',
+          previewAccent: '#3730a3',
+          previewSoft: '#e0e7ff'
+        },
+        {
+          id: 'amber',
+          nameEn: 'Warm Amber',
+          nameHi: 'वॉर्म एम्बर',
+          descEn: 'Warm bronze & golden cream',
+          descHi: 'गर्म एम्बर और सुनहरा क्रीम लुक',
+          dot: '#92400e',
+          previewBg: '#faf6f0',
+          previewCard: '#ffffff',
+          previewAccent: '#92400e',
+          previewSoft: '#fde68a'
+        }
+      ];
+
+      function getCurrentThemeObj() {
+        return THEME_OPTIONS.find(t => t.id === state.colorTheme) || THEME_OPTIONS[0];
+      }
+
       function applyTheme() {
         document.body.classList.toggle('dark-mode', state.theme === 'dark');
+        document.body.setAttribute('data-theme', state.colorTheme || 'navy');
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#0a0a0c' : '#ffffff');
+        if (metaTheme) {
+          const darkMeta = { navy: '#0a0a0c', emerald: '#080d0b', indigo: '#090910', amber: '#0d0a07' };
+          metaTheme.setAttribute('content', state.theme === 'dark' ? (darkMeta[state.colorTheme] || '#0a0a0c') : '#ffffff');
+        }
         const tgl = $('toggleDarkMode');
         if (tgl) tgl.checked = state.theme === 'dark';
+
+        const active = getCurrentThemeObj();
+        const dot = $('currentThemeDot');
+        const nameEl = $('currentThemeName');
+        if (dot) dot.style.background = active.dot;
+        if (nameEl) nameEl.textContent = state.lang === 'hi' ? active.nameHi : active.nameEn;
+      }
+
+      function renderThemesPage() {
+        const grid = $('themesGrid');
+        if (!grid) return;
+        const isHi = state.lang === 'hi';
+        grid.innerHTML = THEME_OPTIONS.map(t => {
+          const isActive = state.colorTheme === t.id;
+          const tName = isHi ? t.nameHi : t.nameEn;
+          const tDesc = isHi ? t.descHi : t.descEn;
+          return `
+            <button type="button" class="theme-card${isActive ? ' active' : ''}" data-theme-id="${t.id}" aria-pressed="${isActive}">
+              <div class="theme-preview" style="background:${t.previewBg};">
+                <div class="theme-preview-top">
+                  <div class="theme-preview-bar" style="background:${t.previewAccent};"></div>
+                  <div class="theme-preview-pill" style="background:${t.previewAccent};"></div>
+                </div>
+                <div class="theme-preview-card" style="background:${t.previewCard};">
+                  <span class="theme-preview-dot" style="background:${t.previewAccent};"></span>
+                  <span class="theme-preview-line" style="background:${t.previewAccent};"></span>
+                </div>
+                <div class="theme-preview-card" style="background:${t.previewSoft};height:22px;">
+                  <span class="theme-preview-line" style="background:${t.previewAccent};opacity:0.35;max-width:65%;"></span>
+                </div>
+              </div>
+              <div class="theme-card-foot">
+                <div style="min-width:0;">
+                  <p class="theme-card-name">${escapeHtml(tName)}</p>
+                  <p class="theme-card-desc">${escapeHtml(tDesc)}</p>
+                </div>
+                <span class="theme-check" aria-hidden="true">
+                  ${isActive ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                </span>
+              </div>
+            </button>
+          `;
+        }).join('');
       }
 
       function applyLanguage() {
@@ -3176,7 +3865,15 @@
         setTxt('setScreenHeading', d.setScreenHeading);
         setTxt('setDarkTitle', d.setDarkTitle);
         setTxt('setDarkDesc', d.setDarkDesc);
+        setTxt('setThemeTitle', d.setThemeTitle);
+        setTxt('setThemeDesc', d.setThemeDesc);
+        setTxt('themesScreenHeading', d.themesScreenHeading);
+        setTxt('themesScreenSub', d.themesScreenSub);
+
         setTxt('setLangTitle', d.setLangTitle);
+        const curT = getCurrentThemeObj();
+        const curNameEl = $('currentThemeName');
+        if (curNameEl) curNameEl.textContent = state.lang === 'hi' ? curT.nameHi : curT.nameEn;
         setTxt('setLangDesc', d.setLangDesc);
         setTxt('setPwdTitle', d.setPwdTitle);
         setTxt('setLaunchTitle', d.setLaunchTitle);
@@ -3205,8 +3902,7 @@
         const pvS = document.querySelector('.vault-banner-sub');
         if (pvS) pvS.textContent = d.privateSub;
 
-        const addHome = $('homeAddFilesBtn');
-        if (addHome && addHome.lastChild) addHome.lastChild.textContent = ' ' + d.addFiles;
+
         const openPv = $('homeOpenPrivateBtn');
         if (openPv && openPv.lastChild) openPv.lastChild.textContent = ' ' + d.openVault;
 
@@ -3231,6 +3927,11 @@
         if (state.screen === 'storage') renderStorage();
         if (state.screen === 'private') renderPrivate();
         if (state.screen === 'settings') renderSettings();
+        if (state.screen === 'themes') {
+          applyTheme();
+          applyLanguage();
+          renderThemesPage();
+        }
       }
 
       /* =====================================================================
@@ -3271,11 +3972,74 @@
         return `${category}::${file.name}::${file.size}::${file.lastModified || 0}`;
       }
 
+      let storageUploadHideTimer = null;
+      const CIRCLE_CIRC = 2 * Math.PI * 50; // ~314.16
+
+      function setStorageCircleProgress(pct, title, sub = '') {
+        const card = $('storageUploadCircleCard');
+        const arc = $('storageUploadCircleArc');
+        const pctEl = $('storageUploadCirclePct');
+        const titleEl = $('storageUploadCircleTitle');
+        const subEl = $('storageUploadCircleSub');
+        if (!card || !arc || !pctEl) return;
+
+        const clamped = Math.max(1, Math.min(100, Math.round(pct)));
+        card.classList.remove('hidden');
+        arc.style.strokeDasharray = String(CIRCLE_CIRC);
+        arc.style.strokeDashoffset = String(CIRCLE_CIRC * (1 - clamped / 100));
+        pctEl.textContent = `${clamped}%`;
+        if (titleEl && title) titleEl.textContent = title;
+        if (subEl) subEl.textContent = sub;
+      }
+
+      function readFileWithProgress(file, onProgress) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onprogress = (ev) => {
+            if (ev.lengthComputable && ev.total > 0) {
+              const pct = Math.max(1, Math.min(92, Math.round((ev.loaded / ev.total) * 92)));
+              onProgress(pct);
+            }
+          };
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error || new Error('File read error'));
+          reader.readAsArrayBuffer(file);
+        });
+      }
+
+      function animateCircleRange(fromPct, toPct, durationMs, title, sub) {
+        return new Promise((resolve) => {
+          const start = performance.now();
+          const step = (now) => {
+            const t = Math.min(1, (now - start) / Math.max(1, durationMs));
+            const cur = fromPct + (toPct - fromPct) * t;
+            setStorageCircleProgress(cur, title, sub);
+            if (t < 1) requestAnimationFrame(step);
+            else resolve();
+          };
+          requestAnimationFrame(step);
+        });
+      }
+
       async function handleIncomingFiles(fileList, forcedCategory = null) {
         const files = Array.from(fileList || []);
         if (files.length === 0) return;
 
-        showLoading(`Saving ${files.length} file(s)...`);
+        if (storageUploadHideTimer) {
+          clearTimeout(storageUploadHideTimer);
+          storageUploadHideTimer = null;
+        }
+
+        // Stay on Storage where the user uploads files (never show on Home page)
+        const firstCat = forcedCategory || detectFileCategory(files[0]);
+        state.storageTab = firstCat;
+        if (state.screen !== 'storage') {
+          switchScreen('storage');
+        } else {
+          renderStorage();
+        }
+
+        const isHi = state.lang === 'hi';
         let saved = 0;
         let duplicates = 0;
         let failed = 0;
@@ -3284,14 +4048,32 @@
           const existingSigs = new Set(state.files.map(f => f.signature));
           for (let i = 0; i < files.length; i++) {
             const f = files[i];
-            $('loadingText').textContent = `Saving ${i + 1}/${files.length}: ${f.name}`;
+            const counter = files.length > 1 ? ` (${i + 1}/${files.length})` : '';
+            const label = isHi ? `अपलोड हो रहा है${counter}` : `Uploading${counter}`;
             const category = forcedCategory || detectFileCategory(f);
             const sig = buildSignature(category, f);
+
+            // Reset circle to 1% for each individual file
+            setStorageCircleProgress(1, label, f.name);
+
             if (existingSigs.has(sig)) {
               duplicates += 1;
+              await animateCircleRange(1, 100, 180, isHi ? `पहले से मौजूद${counter}` : `Already exists${counter}`, f.name);
               continue;
             }
             try {
+              let lastPct = 1;
+              await readFileWithProgress(f, (pct) => {
+                if (pct > lastPct) {
+                  lastPct = pct;
+                  setStorageCircleProgress(pct, label, f.name);
+                }
+              });
+              // Smooth finish if tiny file read completed almost instantly
+              if (lastPct < 88) {
+                await animateCircleRange(lastPct, 88, 220, label, f.name);
+                lastPct = 88;
+              }
               const record = {
                 id: uid('file'),
                 name: f.name,
@@ -3307,21 +4089,34 @@
               state.files.push(record);
               existingSigs.add(sig);
               saved += 1;
+              await animateCircleRange(lastPct, 100, 180, label, f.name);
+              state.storageTab = category;
+              renderStorage();
             } catch (err) {
               console.error(err);
               failed += 1;
             }
           }
-        } finally {
-          hideLoading();
+        } catch (err) {
+          console.error(err);
         }
 
         if (saved > 0) {
-          const targetCat = forcedCategory || detectFileCategory(files[0]);
-          showToast(forcedCategory ? `${saved} file(s) saved to ${forcedCategory}.` : `${saved} file(s) sorted & saved automatically.`);
-          state.storageTab = targetCat;
-          switchScreen('storage');
+          setStorageCircleProgress(
+            100,
+            isHi ? 'अपलोड पूरा हुआ!' : 'Upload Complete!',
+            isHi ? `${saved} फ़ाइल सेव हो गई` : `${saved} file(s) saved successfully`
+          );
+          renderAll();
+          storageUploadHideTimer = setTimeout(() => {
+            const card = $('storageUploadCircleCard');
+            if (card) card.classList.add('hidden');
+          }, 1600);
+        } else {
+          const card = $('storageUploadCircleCard');
+          if (card) card.classList.add('hidden');
         }
+
         if (duplicates > 0) {
           showToast(`${duplicates} duplicate file(s) skipped.`, 'warn');
         }
@@ -3641,6 +4436,103 @@
             const inp = box.querySelector('#renameInput');
             inp.focus();
             inp.select();
+          }
+        });
+      }
+
+      function updateSelectionBar() {
+        const bar = $('selectionActionBar');
+        if (!bar) return;
+        const show = state.selectionMode && state.screen === 'storage';
+        bar.classList.toggle('hidden', !show);
+        if (!show) return;
+        const isHi = state.lang === 'hi';
+        const count = state.selectedIds.size;
+        $('selCountText').textContent = isHi ? `${count} चयनित` : `${count} selected`;
+        $('selShareLabel').textContent = isHi ? 'शेयर' : 'Share';
+        $('selDeleteLabel').textContent = isHi ? 'हटाएँ' : 'Delete';
+        const visibleIds = (state.viewerList || []).map(f => f.id);
+        const allSelected = visibleIds.length > 0 && visibleIds.every(id => state.selectedIds.has(id));
+        $('selAllBtn').textContent = allSelected ? (isHi ? 'कोई नहीं' : 'None') : (isHi ? 'सभी' : 'All');
+        $('selShareBtn').disabled = count === 0;
+        $('selDeleteBtn').disabled = count === 0;
+      }
+
+      function exitSelectionMode(rerender = true) {
+        state.selectionMode = false;
+        state.selectedIds.clear();
+        updateSelectionBar();
+        if (rerender && state.screen === 'storage') renderStorage();
+      }
+
+      function toggleSelectFile(fileId) {
+        if (!fileId) return;
+        if (state.selectedIds.has(fileId)) state.selectedIds.delete(fileId);
+        else state.selectedIds.add(fileId);
+        if (state.selectedIds.size === 0) {
+          exitSelectionMode(true);
+          return;
+        }
+        renderStorage();
+      }
+
+      async function shareSelectedFiles() {
+        const selected = state.files.filter(f => state.selectedIds.has(f.id));
+        if (selected.length === 0) return;
+        const lockedCount = selected.filter(f => f.lock && f.lock.hash).length;
+        if (lockedCount > 0) {
+          showToast('Unlock password-protected files before sharing them together.', 'warn');
+          return;
+        }
+        try {
+          const shareFiles = selected.map(f => new File([f.blob], f.name, { type: f.type || 'application/octet-stream' }));
+          if (navigator.canShare && navigator.canShare({ files: shareFiles })) {
+            await navigator.share({
+              files: shareFiles,
+              title: `${shareFiles.length} file(s) from Personal Store`
+            });
+            exitSelectionMode(true);
+            return;
+          }
+          if (navigator.share && shareFiles.length === 1) {
+            await navigator.share({ files: shareFiles, title: shareFiles[0].name });
+            exitSelectionMode(true);
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+        // Fallback when Web Share API doesn't support multi-file sharing on this browser
+        showToast('Direct sharing not supported on this browser. Downloading selected files instead.', 'warn');
+        selected.forEach((f, idx) => setTimeout(() => downloadFile(f.id), idx * 250));
+        exitSelectionMode(true);
+      }
+
+      function deleteSelectedFilesModal() {
+        const selected = state.files.filter(f => state.selectedIds.has(f.id));
+        if (selected.length === 0) return;
+        const isHi = state.lang === 'hi';
+        confirmModal({
+          title: isHi ? `${selected.length} फ़ाइलें हटाएँ` : `Delete ${selected.length} Selected File(s)`,
+          message: isHi
+            ? `क्या आप चुनी हुई ${selected.length} फ़ाइलों को हमेशा के लिए हटाना चाहते हैं?`
+            : `Permanently delete ${selected.length} selected file(s) from local storage?`,
+          confirmLabel: isHi ? 'सभी हटाएँ' : 'Delete All',
+          danger: true,
+          onConfirm: async () => {
+            showLoading(isHi ? 'फ़ाइलें हटाई जा रही हैं...' : 'Deleting files...');
+            try {
+              for (const f of selected) {
+                await dbDelete(STORES.FILES, f.id);
+                revokeObjectUrl(f.id);
+              }
+              const removeSet = new Set(selected.map(f => f.id));
+              state.files = state.files.filter(f => !removeSet.has(f.id));
+              exitSelectionMode(false);
+              renderAll();
+            } finally {
+              hideLoading();
+            }
           }
         });
       }
@@ -4632,7 +5524,6 @@ service firebase.storage {
         });
 
         // Home
-        $('homeAddFilesBtn').addEventListener('click', openAddFilesPopup);
         $('homeOpenPrivateBtn').addEventListener('click', openPrivateFolder);
 
 
@@ -4650,6 +5541,7 @@ service firebase.storage {
         $('storageAddFilesBtn').addEventListener('click', openAddFilesPopup);
         document.querySelectorAll('[data-cat-tab]').forEach(btn => {
           btn.addEventListener('click', () => {
+            if (state.selectionMode) exitSelectionMode(false);
             state.storageTab = btn.dataset.catTab;
             renderStorage();
           });
@@ -4657,12 +5549,74 @@ service firebase.storage {
         $('storageSearchInput').addEventListener('input', renderStorage);
         $('storageSortSelect').addEventListener('change', renderStorage);
 
-        // Delegated File Card Actions
-        $('storageFileGrid').addEventListener('click', (e) => {
+        // Long-press multi-select + Delegated File Card Actions
+        let lpTimer = null;
+        let lpTriggered = false;
+        let lpStartX = 0;
+        let lpStartY = 0;
+        const clearLp = () => {
+          if (lpTimer) {
+            clearTimeout(lpTimer);
+            lpTimer = null;
+          }
+        };
+
+        const storageGridEl = $('storageFileGrid');
+        storageGridEl.addEventListener('pointerdown', (e) => {
+          if (state.selectionMode) return;
+          if (e.button && e.button !== 0) return;
+          const card = e.target.closest('.video-row-card[data-file-id]');
+          if (!card) return;
+          lpTriggered = false;
+          lpStartX = e.clientX || 0;
+          lpStartY = e.clientY || 0;
+          const fileId = card.dataset.fileId;
+          clearLp();
+          lpTimer = setTimeout(() => {
+            lpTriggered = true;
+            state.selectionMode = true;
+            state.selectedIds.add(fileId);
+            if (navigator.vibrate) {
+              try { navigator.vibrate(20); } catch {}
+            }
+            renderStorage();
+          }, 480);
+        });
+        storageGridEl.addEventListener('pointermove', (e) => {
+          if (!lpTimer) return;
+          if (Math.abs((e.clientX || 0) - lpStartX) > 10 || Math.abs((e.clientY || 0) - lpStartY) > 10) {
+            clearLp();
+          }
+        });
+        storageGridEl.addEventListener('pointerup', clearLp);
+        storageGridEl.addEventListener('pointercancel', clearLp);
+        storageGridEl.addEventListener('pointerleave', clearLp);
+        storageGridEl.addEventListener('contextmenu', (e) => {
+          if (e.target.closest('.video-row-card[data-file-id]')) {
+            e.preventDefault();
+          }
+        });
+
+        storageGridEl.addEventListener('click', (e) => {
+          if (lpTriggered) {
+            lpTriggered = false;
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          if (state.selectionMode) {
+            const card = e.target.closest('.video-row-card[data-file-id]');
+            if (card) {
+              toggleSelectFile(card.dataset.fileId);
+            }
+            return;
+          }
           const target = e.target.closest('[data-action]');
           if (!target) return;
           const action = target.dataset.action;
-          if (action === 'view') {
+          if (action === 'toggle-select') {
+            toggleSelectFile(target.dataset.id);
+          } else if (action === 'view') {
             openViewer(Number(target.dataset.index));
           } else if (action === 'menu') {
             openVideoMenuModal(target.dataset.id);
@@ -4679,6 +5633,21 @@ service firebase.storage {
             if (f) withFileUnlock(f, () => deleteFileModal(f.id), 'delete this video');
           }
         });
+
+        // Floating Selection Action Bar Controls
+        $('selCancelBtn').addEventListener('click', () => exitSelectionMode(true));
+        $('selAllBtn').addEventListener('click', () => {
+          const visibleIds = (state.viewerList || []).map(f => f.id);
+          const allSelected = visibleIds.length > 0 && visibleIds.every(id => state.selectedIds.has(id));
+          if (allSelected) {
+            exitSelectionMode(true);
+          } else {
+            visibleIds.forEach(id => state.selectedIds.add(id));
+            renderStorage();
+          }
+        });
+        $('selShareBtn').addEventListener('click', shareSelectedFiles);
+        $('selDeleteBtn').addEventListener('click', deleteSelectedFilesModal);
 
         // Private Folder
         $('privateBackBtn').addEventListener('click', () => switchScreen('home'));
@@ -4765,12 +5734,24 @@ service firebase.storage {
           showToast('Vault unlocked.');
         });
 
-        // Appearance & Language
+        // Appearance, Themes Page & Language
         $('toggleDarkMode').addEventListener('change', async (e) => {
           state.theme = e.target.checked ? 'dark' : 'light';
           await setMeta('theme', state.theme);
           applyTheme();
           showToast(state.theme === 'dark' ? 'Dark mode enabled.' : 'Light mode enabled.');
+        });
+        $('openThemesPageBtn').addEventListener('click', () => switchScreen('themes'));
+        $('themesBackBtn').addEventListener('click', () => switchScreen('settings'));
+        $('themesGrid').addEventListener('click', async (e) => {
+          const card = e.target.closest('[data-theme-id]');
+          if (!card) return;
+          const nextTheme = card.dataset.themeId;
+          if (!THEME_OPTIONS.some(t => t.id === nextTheme)) return;
+          state.colorTheme = nextTheme;
+          await setMeta('colorTheme', nextTheme);
+          applyTheme();
+          renderThemesPage();
         });
         $('selectLanguage').addEventListener('change', async (e) => {
           state.lang = e.target.value === 'hi' ? 'hi' : 'en';
@@ -4786,6 +5767,7 @@ service firebase.storage {
           if (e.key === 'Escape') {
             if ($('viewerContainer').innerHTML.trim() !== '') closeViewer();
             else if ($('modalContainer').innerHTML.trim() !== '') closeModal();
+            else if (state.selectionMode) exitSelectionMode(true);
           }
         });
       }
