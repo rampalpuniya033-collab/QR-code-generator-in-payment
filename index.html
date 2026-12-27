@@ -2954,6 +2954,73 @@
       background: #6366f1;
     }
 
+    /* Password Input with Eye Show/Hide Toggle */
+    .pwd-field-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .pwd-field-wrap .input-field {
+      padding-right: 44px;
+    }
+    .pwd-eye-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .pwd-eye-btn:hover {
+      color: var(--navy);
+      background: var(--surface-muted);
+    }
+    body.dark-mode .pwd-eye-btn:hover {
+      color: #ffffff;
+      background: #282830;
+    }
+    .pwd-reset-box {
+      margin-top: 2px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pwd-reset-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber);
+    }
+    .pwd-reset-btn {
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .pwd-reset-btn:hover {
+      border-color: var(--amber);
+    }
+    body.dark-mode .pwd-reset-btn {
+      background: #1c140e;
+      border-color: rgba(251, 191, 36, 0.35);
+      color: #fbbf24;
+    }
   </style>
 </head>
 <body>
@@ -3276,7 +3343,12 @@
         <p style="margin:0;font-size:13px;color:var(--text-muted);">Enter your password to unlock your vault.</p>
       </div>
       <form id="appUnlockForm" style="width:100%;display:flex;flex-direction:column;gap:10px;">
-        <input id="appUnlockInput" type="password" class="input-field" placeholder="Enter password" autocomplete="current-password" />
+        <div class="pwd-field-wrap">
+          <input id="appUnlockInput" type="password" class="input-field" placeholder="Enter password" autocomplete="current-password" />
+          <button type="button" class="pwd-eye-btn" data-toggle-pwd="appUnlockInput" aria-label="Show password" aria-pressed="false" title="Show / Hide password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </div>
         <div id="appUnlockError" class="error-msg"></div>
         <button type="submit" class="btn-yellow btn-full">Unlock Vault</button>
       </form>
@@ -4977,28 +5049,136 @@
         scheduleHide();
       }
 
+      const EYE_OPEN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+      const EYE_OFF_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+      const RESET_UNLOCK_THRESHOLD = 6;
+
+      function pwdInputHtml(id, placeholder, extraAttrs = '') {
+        return `<div class="pwd-field-wrap"><input id="${id}" type="password" class="input-field" placeholder="${escapeHtml(placeholder)}" ${extraAttrs} /><button type="button" class="pwd-eye-btn" data-toggle-pwd="${id}" aria-label="Show password" aria-pressed="false" title="Show / Hide password">${EYE_OPEN_SVG}</button></div>`;
+      }
+
+      const RESET_SECRET_CODE = 'RAMPAL';
+
+      function openFileResetNewPasswordModal(file, onResetDone = null) {
+        if (!file) return;
+        const isHi = state.lang === 'hi';
+        openModal({
+          title: isHi ? 'फ़ाइल पासवर्ड रीसेट करें' : 'Reset File Password',
+          bodyHtml: `
+            <p style="margin:0;font-size:12px;color:var(--text-muted);">${isHi ? `<strong>${escapeHtml(file.name)}</strong> के लिए नया पासवर्ड सेट करें।` : `Set a new password for <strong>${escapeHtml(file.name)}</strong>.`}</p>
+            <div>
+              <label class="form-label" for="resetFilePwdNew">${isHi ? 'नया पासवर्ड (कम से कम 4 अक्षर)' : 'New Password (min 4 characters)'}</label>
+              ${pwdInputHtml('resetFilePwdNew', isHi ? 'नया पासवर्ड दर्ज करें' : 'Enter new password')}
+            </div>
+            <div>
+              <label class="form-label" for="resetFilePwdConfirm">${isHi ? 'नया पासवर्ड कन्फ़र्म करें' : 'Confirm New Password'}</label>
+              ${pwdInputHtml('resetFilePwdConfirm', isHi ? 'नया पासवर्ड दोबारा दर्ज करें' : 'Re-enter new password')}
+            </div>
+            <div id="resetFilePwdError" class="error-msg"></div>
+          `,
+          buttons: [
+            { label: isHi ? 'रद्द करें' : 'Cancel', className: 'btn-ghost btn-sm', onClick: closeModal },
+            {
+              label: isHi ? 'पासवर्ड रीसेट करें' : 'Save New Password',
+              className: 'btn-yellow btn-sm',
+              onClick: async () => {
+                const p1 = $('resetFilePwdNew').value || '';
+                const p2 = $('resetFilePwdConfirm').value || '';
+                const err = $('resetFilePwdError');
+                if (p1.length < 4) { err.textContent = isHi ? 'पासवर्ड कम से कम 4 अक्षरों का होना चाहिए।' : 'Password must be at least 4 characters.'; return; }
+                if (p1 !== p2) { err.textContent = isHi ? 'पासवर्ड मेल नहीं खा रहे हैं।' : 'Passwords do not match.'; return; }
+                showLoading(isHi ? 'पासवर्ड रीसेट हो रहा है...' : 'Resetting password...');
+                try {
+                  const salt = generateSaltHex(16);
+                  const hashed = await hashPassword(p1, salt, 100000);
+                  file.lock = { salt, hash: hashed.hash, iterations: hashed.iterations, algo: hashed.algo, updatedAt: Date.now() };
+                  file.failedUnlockAttempts = 0;
+                  await dbPut(STORES.FILES, file);
+                  closeModal();
+                  renderAll();
+                  if (onResetDone) onResetDone();
+                } finally {
+                  hideLoading();
+                }
+              }
+            }
+          ],
+          onMount: (box) => box.querySelector('#resetFilePwdNew').focus()
+        });
+      }
+
+      function openFileResetPasswordModal(file, onResetDone = null) {
+        if (!file) return;
+        const isHi = state.lang === 'hi';
+        openModal({
+          title: isHi ? 'रीसेट कोड दर्ज करें' : 'Enter Reset Code',
+          bodyHtml: `
+            <p style="margin:0;font-size:12px;color:var(--text-muted);">${isHi ? `<strong>${escapeHtml(file.name)}</strong> का पासवर्ड रीसेट करने से पहले रीसेट कोड दर्ज करें।` : `Enter the reset code to reset the password for <strong>${escapeHtml(file.name)}</strong>.`}</p>
+            <div>
+              <label class="form-label" for="resetCodeInput">${isHi ? 'रीसेट कोड' : 'Reset Code'}</label>
+              ${pwdInputHtml('resetCodeInput', isHi ? 'रीसेट कोड दर्ज करें' : 'Enter reset code', 'autocomplete="off"')}
+            </div>
+            <div id="resetCodeError" class="error-msg"></div>
+          `,
+          buttons: [
+            { label: isHi ? 'रद्द करें' : 'Cancel', className: 'btn-ghost btn-sm', onClick: closeModal },
+            {
+              label: isHi ? 'वेरिफ़ाई करें' : 'Verify Code',
+              className: 'btn-yellow btn-sm',
+              onClick: () => {
+                const code = ($('resetCodeInput').value || '').trim();
+                const err = $('resetCodeError');
+                if (code !== RESET_SECRET_CODE) {
+                  err.textContent = isHi ? 'गलत रीसेट कोड। कृपया सही कोड दर्ज करें।' : 'Incorrect reset code. Please enter the valid code.';
+                  return;
+                }
+                openFileResetNewPasswordModal(file, onResetDone);
+              }
+            }
+          ],
+          onMount: (box) => {
+            const inp = box.querySelector('#resetCodeInput');
+            inp.focus();
+            inp.addEventListener('keydown', (ev) => {
+              if (ev.key === 'Enter') {
+                ev.preventDefault();
+                box.querySelector('.modal-foot .btn-yellow').click();
+              }
+            });
+          }
+        });
+      }
+
       function withFileUnlock(file, onAllowed, actionLabel = 'access') {
         if (!file || !file.lock || !file.lock.hash) {
           onAllowed();
           return;
         }
+        const isHi = state.lang === 'hi';
+        let attempts = 0;
         openModal({
-          title: 'File Password Required',
+          title: isHi ? 'फ़ाइल पासवर्ड आवश्यक है' : 'File Password Required',
           bodyHtml: `
-            <p style="margin:0;font-size:12px;color:var(--text-muted);">Enter the password for <strong>${escapeHtml(file.name)}</strong> to ${escapeHtml(actionLabel)}.</p>
-            <input id="videoUnlockInput" type="password" class="input-field" placeholder="Enter video password" />
+            <p style="margin:0;font-size:12px;color:var(--text-muted);">${isHi ? `<strong>${escapeHtml(file.name)}</strong> खोलने के लिए पासवर्ड दर्ज करें।` : `Enter the password for <strong>${escapeHtml(file.name)}</strong> to ${escapeHtml(actionLabel)}.`}</p>
+            ${pwdInputHtml('videoUnlockInput', isHi ? 'फ़ाइल पासवर्ड दर्ज करें' : 'Enter file password')}
             <div id="videoUnlockError" class="error-msg"></div>
           `,
           buttons: [
-            { label: 'Cancel', className: 'btn-ghost btn-sm', onClick: closeModal },
+            { label: isHi ? 'रद्द करें' : 'Cancel', className: 'btn-ghost btn-sm', onClick: closeModal },
             {
-              label: 'Unlock',
+              label: isHi ? 'अनलॉक करें' : 'Unlock',
               className: 'btn-yellow btn-sm',
               onClick: async () => {
                 const val = $('videoUnlockInput').value || '';
                 const ok = await verifyPassword(val, file.lock);
                 if (!ok) {
-                  $('videoUnlockError').textContent = 'Incorrect video password.';
+                  attempts += 1;
+                  if (attempts >= RESET_UNLOCK_THRESHOLD) {
+                    attempts = 0;
+                    openFileResetPasswordModal(file, onAllowed);
+                    return;
+                  }
+                  $('videoUnlockError').textContent = isHi ? 'गलत पासवर्ड।' : 'Incorrect password.';
                   return;
                 }
                 closeModal();
@@ -5096,11 +5276,11 @@
               <p style="margin:0;font-size:12px;color:var(--text-muted);">Set an optional password for <strong>${escapeHtml(file.name)}</strong>. It will not open, download, rename, or delete without this password.</p>
               <div>
                 <label class="form-label" for="vidPwdNew">Password (min 4 characters)</label>
-                <input id="vidPwdNew" type="password" class="input-field" placeholder="Enter password" />
+                ${pwdInputHtml('vidPwdNew', 'Enter password')}
               </div>
               <div>
                 <label class="form-label" for="vidPwdConfirm">Confirm Password</label>
-                <input id="vidPwdConfirm" type="password" class="input-field" placeholder="Re-enter password" />
+                ${pwdInputHtml('vidPwdConfirm', 'Re-enter password')}
               </div>
               <div id="vidPwdError" class="error-msg"></div>
             `,
@@ -5119,6 +5299,7 @@
                     const salt = generateSaltHex(16);
                     const hashed = await hashPassword(p1, salt, 100000);
                     file.lock = { salt, hash: hashed.hash, iterations: hashed.iterations, algo: hashed.algo, updatedAt: Date.now() };
+                    file.failedUnlockAttempts = 0;
                     await dbPut(STORES.FILES, file);
                     closeModal();
                     applyTheme();
@@ -5134,31 +5315,43 @@
             onMount: (box) => box.querySelector('#vidPwdNew').focus()
           });
         } else {
+          const isHi = state.lang === 'hi';
+          let attempts = 0;
           openModal({
-            title: 'Password Protected',
+            title: isHi ? 'पासवर्ड सुरक्षित' : 'Password Protected',
             bodyHtml: `
-              <p style="margin:0;font-size:12px;color:var(--text-muted);">Verify the current password for <strong>${escapeHtml(file.name)}</strong> to remove its lock.</p>
-              <input id="vidPwdRemoveInput" type="password" class="input-field" placeholder="Enter current video password" />
+              <p style="margin:0;font-size:12px;color:var(--text-muted);">${isHi ? `लॉक हटाने के लिए <strong>${escapeHtml(file.name)}</strong> का वर्तमान पासवर्ड दर्ज करें।` : `Verify the current password for <strong>${escapeHtml(file.name)}</strong> to remove its lock.`}</p>
+              ${pwdInputHtml('vidPwdRemoveInput', isHi ? 'वर्तमान पासवर्ड दर्ज करें' : 'Enter current password')}
               <div id="vidPwdRemoveErr" class="error-msg"></div>
             `,
             buttons: [
-              { label: 'Cancel', className: 'btn-ghost btn-sm', onClick: closeModal },
+              { label: isHi ? 'रद्द करें' : 'Cancel', className: 'btn-ghost btn-sm', onClick: closeModal },
               {
-                label: 'Remove Password',
+                label: isHi ? 'पासवर्ड हटाएँ' : 'Remove Password',
                 className: 'btn-danger btn-sm',
                 onClick: async () => {
                   const val = $('vidPwdRemoveInput').value || '';
                   const ok = await verifyPassword(val, file.lock);
-                  if (!ok) { $('vidPwdRemoveErr').textContent = 'Incorrect password.'; return; }
+                  if (!ok) {
+                    attempts += 1;
+                    if (attempts >= RESET_UNLOCK_THRESHOLD) {
+                      attempts = 0;
+                      openFileResetPasswordModal(file);
+                      return;
+                    }
+                    $('vidPwdRemoveErr').textContent = isHi ? 'गलत पासवर्ड।' : 'Incorrect password.';
+                    return;
+                  }
                   delete file.lock;
                   await dbPut(STORES.FILES, file);
                   closeModal();
                   renderAll();
-                  showToast('Password removed from video.', 'warn');
                 }
               }
             ],
-            onMount: (box) => box.querySelector('#vidPwdRemoveInput').focus()
+            onMount: (box) => {
+              box.querySelector('#vidPwdRemoveInput').focus();
+            }
           });
         }
       }
@@ -5469,11 +5662,11 @@
             <p style="margin:0;font-size:12px;color:var(--text-muted);">Your password is cryptographically hashed with PBKDF2 (SHA-256 + 16-byte random salt) and is never stored as plain text.</p>
             <div>
               <label class="form-label" for="newPwdInput">New Password (min 4 characters)</label>
-              <input id="newPwdInput" type="password" class="input-field" placeholder="Enter new password" />
+              ${pwdInputHtml('newPwdInput', 'Enter new password')}
             </div>
             <div>
               <label class="form-label" for="confirmPwdInput">Confirm Password</label>
-              <input id="confirmPwdInput" type="password" class="input-field" placeholder="Re-enter password" />
+              ${pwdInputHtml('confirmPwdInput', 'Re-enter password')}
             </div>
             <div id="setPwdError" class="error-msg"></div>
           `,
@@ -5514,15 +5707,15 @@
           bodyHtml: `
             <div>
               <label class="form-label" for="oldPwdInput">Current Password</label>
-              <input id="oldPwdInput" type="password" class="input-field" placeholder="Enter current password" />
+              ${pwdInputHtml('oldPwdInput', 'Enter current password')}
             </div>
             <div>
               <label class="form-label" for="chgNewPwdInput">New Password (min 4 characters)</label>
-              <input id="chgNewPwdInput" type="password" class="input-field" placeholder="Enter new password" />
+              ${pwdInputHtml('chgNewPwdInput', 'Enter new password')}
             </div>
             <div>
               <label class="form-label" for="chgConfirmPwdInput">Confirm New Password</label>
-              <input id="chgConfirmPwdInput" type="password" class="input-field" placeholder="Re-enter new password" />
+              ${pwdInputHtml('chgConfirmPwdInput', 'Re-enter new password')}
             </div>
             <div id="chgPwdError" class="error-msg"></div>
           `,
@@ -5564,7 +5757,7 @@
           title,
           bodyHtml: `
             <p style="margin:0;font-size:12px;color:var(--text-muted);">${escapeHtml(message)}</p>
-            <input id="verifyPwdInput" type="password" class="input-field" placeholder="Enter password" />
+            ${pwdInputHtml('verifyPwdInput', 'Enter password')}
             <div id="verifyPwdError" class="error-msg"></div>
           `,
           buttons: [
@@ -6607,6 +6800,19 @@ service firebase.storage {
         });
 
 
+
+        // Global password eye show/hide toggle
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('.pwd-eye-btn[data-toggle-pwd]');
+          if (!btn) return;
+          const inp = $(btn.dataset.togglePwd);
+          if (!inp) return;
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          btn.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
+          btn.setAttribute('aria-pressed', String(show));
+          btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        });
 
         // Escape closes viewer or modal
         document.addEventListener('keydown', (e) => {
