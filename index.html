@@ -3021,6 +3021,421 @@
       border-color: rgba(251, 191, 36, 0.35);
       color: #fbbf24;
     }
+    .settings-version-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      letter-spacing: 0.02em;
+    }
+    .lang-opt-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .lang-opt-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+    .lang-opt-btn.active {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+    }
+    .lang-opt-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .lang-opt-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .lang-opt-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .lang-opt-btn.active .lang-opt-check {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+    body.dark-mode .lang-opt-btn.active {
+      border-color: var(--theme-accent, #f5f5f7);
+    }
+    body.dark-mode .lang-opt-btn.active .lang-opt-check {
+      background: var(--theme-accent, #f5f5f7);
+      border-color: var(--theme-accent, #f5f5f7);
+      color: #0a0a0c;
+    }
+    /* Animated 3-Line Menu Button & Slide-In Drawer */
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .hamburger-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+    .hamburger-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+    .hamburger-line {
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--navy);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      transform-origin: center;
+    }
+    .hamburger-btn.open .hamburger-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger-btn.open .hamburger-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0.4);
+    }
+    .hamburger-btn.open .hamburger-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    body.dark-mode .hamburger-btn {
+      background: #16161b;
+      border-color: #27272f;
+    }
+    body.dark-mode .hamburger-btn:hover {
+      background: #222229;
+      border-color: #3a3a46;
+    }
+    body.dark-mode .hamburger-line {
+      background: #f5f5f7;
+    }
+
+    .side-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+    .side-menu-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .side-menu-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(80vw, 290px);
+      z-index: 160;
+      background: var(--surface);
+      border-right: 1px solid var(--border-hairline);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      transform: translateX(-104%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      padding-top: calc(16px + env(safe-area-inset-top));
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .side-menu-drawer.open {
+      transform: translateX(0);
+    }
+    .side-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .side-menu-heading {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .side-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .side-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      text-align: left;
+      cursor: pointer;
+    }
+    .side-menu-item:hover {
+      background: var(--navy-soft);
+      border-color: var(--border-strong);
+    }
+    .side-menu-item-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .side-menu-item-sub {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    body.dark-mode .side-menu-backdrop {
+      background: rgba(0, 0, 0, 0.7);
+    }
+    body.dark-mode .side-menu-drawer {
+      background: #141418;
+      border-right-color: #27272f;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    body.dark-mode .side-menu-item {
+      background: #1c1c22;
+      border-color: #2c2c36;
+    }
+    body.dark-mode .side-menu-item:hover {
+      background: #24242d;
+      border-color: #3a3a46;
+    }
+    /* Compact 3-Dot File Action Menu Sheet */
+    .file-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+      animation: fadeIn 0.14s ease;
+    }
+    @media (min-width: 640px) {
+      .file-menu-backdrop {
+        align-items: center;
+      }
+    }
+    .file-menu-sheet {
+      width: 100%;
+      max-width: 300px;
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+      animation: popIn 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .file-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 10px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .file-menu-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+    .file-menu-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .file-menu-sub {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .file-menu-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .file-menu-close:hover {
+      color: var(--navy);
+      background: var(--navy-soft);
+    }
+    .file-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .file-menu-item:hover {
+      background: var(--surface-muted);
+    }
+    .file-menu-item.danger {
+      color: var(--danger);
+    }
+    .file-menu-item.danger:hover {
+      background: var(--danger-soft);
+    }
+    .file-menu-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .file-menu-ico.pwd {
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+    .file-menu-ico.pwd.locked {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .file-menu-ico.dl {
+      background: var(--royal-soft);
+      color: var(--royal);
+    }
+    .file-menu-ico.rn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .file-menu-ico.del {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .file-menu-label {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .file-menu-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+    .file-menu-divider {
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 4px 2px;
+    }
+    body.dark-mode .file-menu-backdrop {
+      background: rgba(0, 0, 0, 0.65);
+    }
+    body.dark-mode .file-menu-sheet {
+      background: #141418;
+      border-color: #2c2c36;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
+    }
+    body.dark-mode .file-menu-close {
+      background: #1c1c22;
+      border-color: #2c2c36;
+      color: #a1a1aa;
+    }
+    body.dark-mode .file-menu-close:hover {
+      background: #282830;
+      color: #ffffff;
+    }
+    body.dark-mode .file-menu-item:hover {
+      background: #222229;
+    }
+    body.dark-mode .file-menu-item.danger:hover {
+      background: rgba(248, 113, 113, 0.14);
+    }
+    body.dark-mode .file-menu-ico.pwd {
+      background: #222229;
+      color: #e4e4e7;
+    }
+    body.dark-mode .file-menu-ico.pwd.locked {
+      background: rgba(74, 222, 128, 0.14);
+      color: #4ade80;
+    }
+    body.dark-mode .file-menu-ico.dl {
+      background: rgba(147, 197, 253, 0.14);
+      color: #93c5fd;
+    }
+    body.dark-mode .file-menu-ico.rn {
+      background: rgba(251, 191, 36, 0.14);
+      color: #fbbf24;
+    }
+    body.dark-mode .file-menu-ico.del {
+      background: rgba(248, 113, 113, 0.14);
+      color: #f87171;
+    }
   </style>
 </head>
 <body>
@@ -3035,29 +3450,22 @@
   <!-- Fixed Header -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="Go to Home">
-        <div class="brand-logo">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="3" stroke="#ffffff"></rect>
-            <path d="M12 9v6" stroke="#93c5fd"></path>
-            <path d="M9 12h6" stroke="#93c5fd"></path>
-            <circle cx="12" cy="12" r="5" stroke="#ffffff" opacity="0.5"></circle>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-title">Personal Store</span>
-          <span class="brand-sub">Private Storage &amp; Vault</span>
+      <div class="header-left">
+        <button type="button" class="hamburger-btn" id="headerMenuBtn" aria-label="Open Menu" aria-expanded="false" aria-controls="sideMenuDrawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="Go to Home">
+          <div class="brand-text">
+            <span class="brand-title">Personal Store</span>
+            <span class="brand-sub">Private Storage &amp; Vault</span>
+          </div>
         </div>
       </div>
 
       <div class="header-actions">
-        <button class="icon-btn" id="headerLockBtn" title="Lock Application" aria-label="Lock Application">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </button>
-        <button class="icon-btn" id="headerSearchBtn" title="Search Files" aria-label="Search Files">
+        <button class="icon-btn hidden" id="headerSearchBtn" title="Search Files" aria-label="Search Files">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -3067,38 +3475,53 @@
     </div>
   </header>
 
+  <!-- Slide-in 3-Line Side Menu Drawer -->
+  <div id="sideMenuBackdrop" class="side-menu-backdrop" aria-hidden="true"></div>
+  <aside id="sideMenuDrawer" class="side-menu-drawer" aria-label="Menu" aria-hidden="true">
+    <div class="side-menu-head">
+      <h2 class="side-menu-heading">Menu</h2>
+      <button type="button" class="icon-btn" id="sideMenuCloseBtn" style="width:34px;height:34px;" aria-label="Close Menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="side-menu-list">
+      <button type="button" class="side-menu-item" id="sideMenuPersonalStoreBtn">
+        <div class="brand-logo" style="width:38px;height:38px;border-radius:11px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3" stroke="#ffffff"></rect>
+            <path d="M12 9v6" stroke="#93c5fd"></path>
+            <path d="M9 12h6" stroke="#93c5fd"></path>
+            <circle cx="12" cy="12" r="5" stroke="#ffffff" opacity="0.5"></circle>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <p class="side-menu-item-title">Personal Store</p>
+          <p class="side-menu-item-sub">Private Storage &amp; Vault</p>
+        </div>
+      </button>
+      <button type="button" class="side-menu-item" id="sideMenuPrivateBtn">
+        <div class="brand-logo" style="width:38px;height:38px;border-radius:11px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <p class="side-menu-item-title" id="menuPrivateTitle">Personal Private Folder</p>
+          <p class="side-menu-item-sub" id="menuPrivateStatusText">Tap to set password</p>
+        </div>
+      </button>
+    </div>
+  </aside>
+
   <!-- Main Content -->
   <main class="app-shell">
     <div class="main-content">
 
       <!-- HOME SCREEN -->
       <section id="screenHome" class="screen active">
-        <div class="vault-banner">
-          <div class="vault-banner-left">
-            <div class="vault-banner-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <div style="min-width:0;">
-              <h3 class="vault-banner-title">Personal Private Folder</h3>
-              <p class="vault-banner-sub">Protected space for private contacts &amp; notes</p>
-              <div id="homePrivateStatusPill" class="vault-chip">
-                <span class="vault-chip-dot"></span>
-                <span>Password not set</span>
-              </div>
-            </div>
-          </div>
-          <button class="vault-open-btn" id="homeOpenPrivateBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            Open Vault
-          </button>
-        </div>
-
-
       </section>
 
       <!-- STORAGE SCREEN -->
@@ -3231,17 +3654,35 @@
             </span>
           </button>
 
-          <div class="settings-row">
+          <button type="button" class="settings-row-link" id="openLanguageModalBtn" aria-label="Change Language">
             <div class="settings-row-info">
               <p class="settings-row-title" id="setLangTitle">Language</p>
               <p class="settings-row-desc" id="setLangDesc">Choose your preferred app language.</p>
             </div>
-            <select id="selectLanguage" class="select-field" style="width:auto;min-width:140px;">
-              <option value="en">English</option>
-              <option value="hi">हिन्दी (Hindi)</option>
-            </select>
+            <span class="settings-link-meta">
+              <span id="currentLangLabel">English</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <p class="settings-row-title" id="setLockNowTitle">Lock Vault Now</p>
+              <p class="settings-row-desc" id="setLockNowDesc">Immediately lock the app and private folder.</p>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" id="btnLockNow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Lock App
+            </button>
           </div>
         </div>
+
+        <p class="settings-version-footer" id="appVersionFooter">Personal Store • Version 18</p>
       </section>
 
       <!-- THEMES SCREEN (SEPARATE PAGE) -->
@@ -3371,6 +3812,7 @@
       /* =====================================================================
        * CONSTANTS & STATE
        * ===================================================================== */
+      const APP_VERSION = '18';
       const DB_NAME = 'PersonalStoreVaultDB';
       const DB_VERSION = 1;
       const STORES = {
@@ -3812,6 +4254,9 @@
         const target = $(map[screenName] || 'screenHome');
         if (target) target.classList.add('active');
 
+        const hSearch = $('headerSearchBtn');
+        if (hSearch) hSearch.classList.toggle('hidden', screenName !== 'storage');
+
         document.querySelectorAll('.nav-item').forEach(btn => {
           const isMatch = btn.dataset.nav === screenName
             || (screenName === 'private' && btn.dataset.nav === 'home')
@@ -3829,8 +4274,25 @@
         renderAll();
       }
 
+      function setSideMenuOpen(isOpen) {
+        const btn = $('headerMenuBtn');
+        const backdrop = $('sideMenuBackdrop');
+        const drawer = $('sideMenuDrawer');
+        if (!btn || !backdrop || !drawer) return;
+        btn.classList.toggle('open', isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
+        backdrop.classList.toggle('open', isOpen);
+        backdrop.setAttribute('aria-hidden', String(!isOpen));
+        drawer.classList.toggle('open', isOpen);
+        drawer.setAttribute('aria-hidden', String(!isOpen));
+      }
+
       window.addEventListener('popstate', () => {
-        // Close viewer or modal first on Android back button
+        // Close side menu, viewer, or modal first on Android back button
+        if ($('sideMenuDrawer') && $('sideMenuDrawer').classList.contains('open')) {
+          setSideMenuOpen(false);
+          return;
+        }
         if ($('viewerContainer').innerHTML.trim() !== '') {
           closeViewer();
           return;
@@ -3872,17 +4334,20 @@
 
 
       function renderHome() {
-        const privPill = $('homePrivateStatusPill');
-        if (privPill) {
+        const privStatus = $('menuPrivateStatusText');
+        if (privStatus) {
           if (state.passwordRecord) {
-            privPill.className = 'vault-chip ok';
-            privPill.innerHTML = `<span class="vault-chip-dot"></span><span>Locked • ${state.contacts.length} contacts, ${state.notes.length} notes</span>`;
+            privStatus.textContent = state.lang === 'hi'
+              ? `लॉक्ड • ${state.contacts.length} कॉन्टैक्ट, ${state.notes.length} नोट`
+              : `Locked • ${state.contacts.length} contacts, ${state.notes.length} notes`;
           } else {
-            privPill.className = 'vault-chip';
-            privPill.innerHTML = `<span class="vault-chip-dot"></span><span>Tap Open Vault to set password</span>`;
+            privStatus.textContent = state.lang === 'hi'
+              ? 'पासवर्ड सेट करने के लिए टैप करें'
+              : 'Tap to set password';
           }
         }
-        $('headerLockBtn').classList.toggle('lock-active', Boolean(state.passwordRecord));
+        const lockBtn = $('btnLockNow');
+        if (lockBtn) lockBtn.classList.toggle('lock-active', Boolean(state.passwordRecord));
       }
 
       function renderStorage() {
@@ -4351,7 +4816,7 @@
         setTxt('btnSetPassword', d.btnSetPwd);
         setTxt('btnChangePassword', d.btnChange);
         setTxt('btnRemovePassword', d.btnRemove);
-        setTxt('btnLockNow', d.btnLockApp);
+        const _lb = $('btnLockNow'); if (_lb && _lb.lastChild) _lb.lastChild.textContent = ' ' + d.btnLockApp;
         setTxt('btnExportLocal', d.btnExport);
         setTxt('btnImportLocal', d.btnImport);
         setTxt('btnClearLocal', d.btnClear);
@@ -4360,14 +4825,9 @@
         if (heroH) heroH.textContent = d.heroTitle;
         const heroD = document.querySelector('.hero-desc');
         if (heroD) heroD.textContent = d.heroDesc;
-        const pvT = document.querySelector('.vault-banner-title');
+        const pvT = $('menuPrivateTitle');
         if (pvT) pvT.textContent = d.privateTitle;
-        const pvS = document.querySelector('.vault-banner-sub');
-        if (pvS) pvS.textContent = d.privateSub;
-
-
-        const openPv = $('homeOpenPrivateBtn');
-        if (openPv && openPv.lastChild) openPv.lastChild.textContent = ' ' + d.openVault;
+        renderHome();
 
         const navItems = document.querySelectorAll('.bottom-nav .nav-item');
         navItems.forEach(btn => {
@@ -4376,8 +4836,10 @@
           if (btn.lastChild) btn.lastChild.textContent = ' ' + label + ' ';
         });
 
-        const sel = $('selectLanguage');
-        if (sel) sel.value = state.lang;
+        const langLbl = $('currentLangLabel');
+        if (langLbl) langLbl.textContent = state.lang === 'hi' ? 'हिन्दी (Hindi)' : 'English';
+        const verEl = $('appVersionFooter');
+        if (verEl) verEl.textContent = state.lang === 'hi' ? `Personal Store • वर्जन ${APP_VERSION}` : `Personal Store • Version ${APP_VERSION}`;
       }
 
       function renderSettings() {
@@ -5203,65 +5665,74 @@
         const file = state.files.find(f => f.id === fileId);
         if (!file) return;
         const isLocked = Boolean(file.lock && file.lock.hash);
-        openModal({
-          title: file.name,
-          bodyHtml: `
-            <p style="margin:0 0 2px;font-size:12px;color:var(--text-muted);">${escapeHtml(file.type || 'video')} • ${formatBytes(file.size)}</p>
-            <button class="picker-option" id="vidMenuPassword" style="padding:12px 14px;">
-              <div class="video-row-icon" style="width:36px;height:36px;pointer-events:none;">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        const isHi = state.lang === 'hi';
+        const root = $('modalContainer');
+        const backdrop = document.createElement('div');
+        backdrop.className = 'file-menu-backdrop';
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+        backdrop.innerHTML = `
+          <div class="file-menu-sheet" role="menu" aria-label="${escapeHtml(file.name)}">
+            <div class="file-menu-head">
+              <div class="file-menu-title-wrap">
+                <p class="file-menu-title" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</p>
+                <p class="file-menu-sub">${escapeHtml(file.type || 'file')} • ${formatBytes(file.size)}</p>
               </div>
-              <div>
-                <p class="picker-option-title">${isLocked ? 'Password (Locked)' : 'Password'}</p>
-                <p class="picker-option-sub">${isLocked ? 'Verify to remove password lock' : 'Set an optional password for this file'}</p>
-              </div>
+              <button type="button" class="file-menu-close" id="fileMenuCloseBtn" aria-label="Close">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="file-menu-item" id="vidMenuPassword" role="menuitem">
+              <span class="file-menu-ico pwd${isLocked ? ' locked' : ''}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </span>
+              <span class="file-menu-label">${isHi ? 'पासवर्ड' : 'Password'}</span>
+              ${isLocked ? `<span class="file-menu-badge">${isHi ? 'लॉक्ड' : 'Locked'}</span>` : ''}
             </button>
-            <button class="picker-option" id="vidMenuDownload" style="padding:12px 14px;">
-              <div class="video-row-icon" style="width:36px;height:36px;pointer-events:none;">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              </div>
-              <div>
-                <p class="picker-option-title">Download</p>
-                <p class="picker-option-sub">Save original file to device</p>
-              </div>
+            <button type="button" class="file-menu-item" id="vidMenuDownload" role="menuitem">
+              <span class="file-menu-ico dl">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              </span>
+              <span class="file-menu-label">${isHi ? 'डाउनलोड' : 'Download'}</span>
             </button>
-            <button class="picker-option" id="vidMenuRename" style="padding:12px 14px;">
-              <div class="video-row-icon" style="width:36px;height:36px;pointer-events:none;">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-              </div>
-              <div>
-                <p class="picker-option-title">Rename</p>
-                <p class="picker-option-sub">Change the display name of this file</p>
-              </div>
+            <button type="button" class="file-menu-item" id="vidMenuRename" role="menuitem">
+              <span class="file-menu-ico rn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+              </span>
+              <span class="file-menu-label">${isHi ? 'नाम बदलें' : 'Rename'}</span>
             </button>
-            <button class="picker-option" id="vidMenuDelete" style="padding:12px 14px;border-color:var(--danger-border);background:var(--danger-soft);">
-              <div class="video-row-icon" style="width:36px;height:36px;pointer-events:none;background:#fee2e2;border-color:#fca5a5;color:var(--danger);">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
-              </div>
-              <div>
-                <p class="picker-option-title" style="color:var(--danger);">Delete</p>
-                <p class="picker-option-sub">Permanently remove from local storage</p>
-              </div>
+            <div class="file-menu-divider"></div>
+            <button type="button" class="file-menu-item danger" id="vidMenuDelete" role="menuitem">
+              <span class="file-menu-ico del">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+              </span>
+              <span class="file-menu-label">${isHi ? 'हटाएँ' : 'Delete'}</span>
             </button>
-          `,
-          onMount: (box) => {
-            box.querySelector('#vidMenuPassword').addEventListener('click', () => {
-              closeModal();
-              openVideoLockModal(file.id);
-            });
-            box.querySelector('#vidMenuDownload').addEventListener('click', () => {
-              closeModal();
-              withFileUnlock(file, () => downloadFile(file.id), 'download this video');
-            });
-            box.querySelector('#vidMenuRename').addEventListener('click', () => {
-              closeModal();
-              withFileUnlock(file, () => renameFileModal(file.id), 'rename this video');
-            });
-            box.querySelector('#vidMenuDelete').addEventListener('click', () => {
-              closeModal();
-              withFileUnlock(file, () => deleteFileModal(file.id), 'delete this video');
-            });
-          }
+          </div>
+        `;
+        root.innerHTML = '';
+        root.appendChild(backdrop);
+
+        backdrop.querySelector('#fileMenuCloseBtn').addEventListener('click', closeModal);
+        backdrop.querySelector('#vidMenuPassword').addEventListener('click', () => {
+          closeModal();
+          openVideoLockModal(file.id);
+        });
+        backdrop.querySelector('#vidMenuDownload').addEventListener('click', () => {
+          closeModal();
+          withFileUnlock(file, () => downloadFile(file.id), 'download this file');
+        });
+        backdrop.querySelector('#vidMenuRename').addEventListener('click', () => {
+          closeModal();
+          withFileUnlock(file, () => renameFileModal(file.id), 'rename this file');
+        });
+        backdrop.querySelector('#vidMenuDelete').addEventListener('click', () => {
+          closeModal();
+          withFileUnlock(file, () => deleteFileModal(file.id), 'delete this file');
         });
       }
 
@@ -6554,16 +7025,29 @@ service firebase.storage {
       function bindEvents() {
         // Header
         $('brandHomeBtn').addEventListener('click', () => switchScreen('home'));
+        $('headerMenuBtn').addEventListener('click', () => {
+          const isOpen = $('sideMenuDrawer').classList.contains('open');
+          setSideMenuOpen(!isOpen);
+        });
+        $('sideMenuBackdrop').addEventListener('click', () => setSideMenuOpen(false));
+        $('sideMenuCloseBtn').addEventListener('click', () => setSideMenuOpen(false));
+        $('sideMenuPersonalStoreBtn').addEventListener('click', () => {
+          setSideMenuOpen(false);
+          switchScreen('home');
+        });
         $('headerSearchBtn').addEventListener('click', openGlobalSearchModal);
-        $('headerLockBtn').addEventListener('click', lockApp);
+        $('btnLockNow').addEventListener('click', lockApp);
 
         // Bottom Navigation
         document.querySelectorAll('.nav-item').forEach(btn => {
           btn.addEventListener('click', () => switchScreen(btn.dataset.nav));
         });
 
-        // Home
-        $('homeOpenPrivateBtn').addEventListener('click', openPrivateFolder);
+        // Side Menu Private Folder
+        $('sideMenuPrivateBtn').addEventListener('click', () => {
+          setSideMenuOpen(false);
+          openPrivateFolder();
+        });
 
 
         // File Inputs
@@ -6792,12 +7276,43 @@ service firebase.storage {
           applyTheme();
           renderThemesPage();
         });
-        $('selectLanguage').addEventListener('change', async (e) => {
-          state.lang = e.target.value === 'hi' ? 'hi' : 'en';
-          await setMeta('lang', state.lang);
-          applyLanguage();
-          showToast(state.lang === 'hi' ? 'भाषा हिन्दी सेट की गई।' : 'Language set to English.');
-        });
+        const openLanguageModal = () => {
+          const isHi = state.lang === 'hi';
+          const chkSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+          openModal({
+            title: isHi ? 'भाषा चुनें' : 'Select Language',
+            bodyHtml: `
+              <button type="button" class="lang-opt-btn${!isHi ? ' active' : ''}" data-pick-lang="en">
+                <div>
+                  <p class="lang-opt-title">English</p>
+                  <p class="lang-opt-sub">Default app language</p>
+                </div>
+                <span class="lang-opt-check" aria-hidden="true">${!isHi ? chkSvg : ''}</span>
+              </button>
+              <button type="button" class="lang-opt-btn${isHi ? ' active' : ''}" data-pick-lang="hi">
+                <div>
+                  <p class="lang-opt-title">हिन्दी (Hindi)</p>
+                  <p class="lang-opt-sub">ऐप की भाषा हिन्दी में बदलें</p>
+                </div>
+                <span class="lang-opt-check" aria-hidden="true">${isHi ? chkSvg : ''}</span>
+              </button>
+            `,
+            onMount: (box) => {
+              box.querySelectorAll('[data-pick-lang]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                  const nextLang = btn.dataset.pickLang === 'hi' ? 'hi' : 'en';
+                  state.lang = nextLang;
+                  await setMeta('lang', nextLang);
+                  closeModal();
+                  applyTheme();
+                  applyLanguage();
+                  renderAll();
+                });
+              });
+            }
+          });
+        };
+        $('openLanguageModalBtn').addEventListener('click', openLanguageModal);
 
 
 
@@ -6817,7 +7332,8 @@ service firebase.storage {
         // Escape closes viewer or modal
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            if ($('viewerContainer').innerHTML.trim() !== '') closeViewer();
+            if ($('sideMenuDrawer') && $('sideMenuDrawer').classList.contains('open')) setSideMenuOpen(false);
+            else if ($('viewerContainer').innerHTML.trim() !== '') closeViewer();
             else if ($('modalContainer').innerHTML.trim() !== '') closeModal();
             else if (state.selectionMode) exitSelectionMode(true);
           }
