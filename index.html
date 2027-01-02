@@ -3436,9 +3436,798 @@
       background: rgba(248, 113, 113, 0.14);
       color: #f87171;
     }
+
+    /* =====================================================================
+     * 3D NEUMORPHIC SOFT UI LAUNCH LOCK GATE (Scoped with .nm-*)
+     * ===================================================================== */
+    .nm-gate {
+      --nm-bg-outer: #0d0f10;
+      --nm-base: #e7ebee;
+      --nm-light: 255 255 255;
+      --nm-dark: 163 174 185;
+      --nm-ink: #1a2129;
+      --nm-muted: #6c7782;
+      --nm-danger: #d94136;
+      --nm-ok: #16a35e;
+      --nm-ok-dark: #10844b;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--nm-bg-outer);
+      color: var(--nm-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 32px;
+      gap: 16px;
+      overflow-y: auto;
+      opacity: 1;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+    }
+
+    .nm-gate.nm-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .nm-stage-title {
+      color: #f4f6f8;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-align: center;
+      opacity: 0.94;
+      margin: 0;
+    }
+
+    .nm-lock-card {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      background: var(--nm-base);
+      border-radius: 34px;
+      padding: clamp(22px, 4.5vw, 46px);
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.05fr);
+      gap: clamp(22px, 4vw, 44px);
+      align-items: center;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.85),
+        inset -2px -2px 6px rgba(163, 174, 185, 0.35);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nm-gate.nm-hidden .nm-lock-card {
+      transform: scale(0.96) translateY(-10px);
+    }
+
+    .nm-lock-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding-right: clamp(0px, 2vw, 18px);
+      position: relative;
+    }
+
+    .nm-lock-stage::after {
+      content: "";
+      position: absolute;
+      right: calc(clamp(11px, 2vw, 22px) * -1);
+      top: 12%;
+      bottom: 12%;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(163, 174, 185, 0.35) 20%,
+        rgba(163, 174, 185, 0.35) 80%,
+        transparent
+      );
+    }
+
+    .nm-lock-viewport {
+      width: 248px;
+      height: 292px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+      user-select: none;
+    }
+
+    .nm-lock {
+      position: relative;
+      width: 224px;
+      height: 274px;
+      transform-style: preserve-3d;
+      filter:
+        drop-shadow(-9px -10px 16px rgb(var(--nm-light) / 0.9))
+        drop-shadow(10px 20px 22px rgb(var(--nm-dark) / 0.62));
+      will-change: transform;
+    }
+
+    .nm-shackle-pivot {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 132px;
+      height: 118px;
+      margin-left: -66px;
+      transform-origin: 22px 104px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      z-index: 1;
+    }
+
+    .nm-shackle-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .nm-lock-body {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 224px;
+      height: 212px;
+      border-radius: 48px;
+      background: radial-gradient(110% 90% at 22% 16%, #f8fafc 0%, #e7ecef 46%, #d9e0e6 100%);
+      box-shadow:
+        inset 6px 6px 14px rgba(255, 255, 255, 0.92),
+        inset -8px -10px 18px rgba(154, 166, 178, 0.42),
+        inset 0 -3px 6px rgba(120, 134, 148, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .nm-lock-body::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      pointer-events: none;
+    }
+
+    .nm-dial-well {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 36%, #e3e8ec, #eff2f5 68%, #d7dfe5 100%);
+      box-shadow:
+        inset 5px 5px 12px rgba(154, 166, 178, 0.45),
+        inset -5px -5px 12px rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nm-rings-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .nm-ring-group {
+      transform-origin: 84px 84px;
+      will-change: transform;
+    }
+
+    .nm-ring-arc {
+      transition: stroke 0.28s ease;
+    }
+
+    .nm-ring-notch {
+      transition: fill 0.28s ease;
+    }
+
+    .nm-core-scene {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      perspective: 420px;
+      z-index: 5;
+    }
+
+    .nm-core {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .nm-core-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nm-core-front {
+      background: linear-gradient(145deg, #f3f6f8, #d8dfe6);
+      box-shadow:
+        4px 5px 10px rgba(148, 160, 172, 0.48),
+        -3px -3px 8px rgba(255, 255, 255, 0.92),
+        inset 1px 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .nm-core-back {
+      transform: rotateY(180deg);
+      background: radial-gradient(circle at 30% 28%, #25c574 0%, #16a35e 62%, #0e7c46 100%);
+      box-shadow:
+        4px 6px 14px rgba(16, 132, 75, 0.35),
+        -3px -3px 8px rgba(255, 255, 255, 0.7),
+        inset 1px 2px 4px rgba(255, 255, 255, 0.35);
+    }
+
+    .nm-lock-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--nm-danger);
+      transition: color 0.3s ease;
+    }
+
+    .nm-lock-status.is-open {
+      color: var(--nm-ok);
+    }
+
+    .nm-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--nm-danger);
+      box-shadow: 0 0 0 3px rgba(217, 65, 54, 0.14);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nm-lock-status.is-open .nm-status-dot {
+      background: var(--nm-ok);
+      box-shadow: 0 0 0 4px rgba(22, 163, 94, 0.18);
+    }
+
+    .nm-form-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .nm-form-header h1 {
+      font-size: clamp(1.45rem, 2.7vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--nm-ink);
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .nm-form-header p {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.42;
+      color: var(--nm-muted);
+    }
+
+    .nm-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .nm-field-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5b6670;
+      padding-left: 6px;
+    }
+
+    .nm-field {
+      width: 100%;
+      border: 0;
+      outline: none;
+      border-radius: 24px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--nm-ink);
+      background: var(--nm-base);
+      box-shadow:
+        inset 4px 4px 9px rgb(var(--nm-dark) / 0.45),
+        inset -4px -4px 9px rgb(var(--nm-light) / 0.85);
+      transition: box-shadow 0.22s ease;
+    }
+
+    .nm-field::placeholder {
+      color: #8c96a0;
+    }
+
+    .nm-field:focus {
+      box-shadow:
+        inset 5px 5px 10px rgb(var(--nm-dark) / 0.55),
+        inset -5px -5px 10px rgb(var(--nm-light) / 0.92),
+        0 0 0 2px rgba(22, 163, 94, 0.22);
+    }
+
+    .nm-passcode-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .nm-key-wrap {
+      position: relative;
+      display: flex;
+    }
+
+    .nm-key {
+      --up: 0;
+      --in: calc(1 - var(--up));
+      width: 100%;
+      aspect-ratio: 1 / 1.02;
+      min-height: 46px;
+      border: 0;
+      outline: none;
+      border-radius: 18px;
+      background: var(--nm-base);
+      text-align: center;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--nm-ink);
+      caret-color: var(--nm-danger);
+      box-shadow:
+        inset 4px 4px 9px rgb(var(--nm-dark) / calc(var(--in) * 0.5)),
+        inset -4px -4px 9px rgb(var(--nm-light) / var(--in)),
+        6px 6px 13px rgb(var(--nm-dark) / calc(var(--up) * 0.52)),
+        -6px -6px 13px rgb(var(--nm-light) / var(--up));
+      transition: box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s ease, color 0.16s ease;
+    }
+
+    .nm-key.is-filled {
+      --up: 1;
+      transform: translateY(-1px);
+    }
+
+    .nm-key:focus {
+      box-shadow:
+        inset 4px 4px 9px rgb(var(--nm-dark) / calc(var(--in) * 0.56)),
+        inset -4px -4px 9px rgb(var(--nm-light) / var(--in)),
+        6px 6px 13px rgb(var(--nm-dark) / calc(var(--up) * 0.54)),
+        -6px -6px 13px rgb(var(--nm-light) / var(--up)),
+        0 0 0 2px rgba(26, 33, 41, 0.16);
+    }
+
+    .nm-key-mask-dot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nm-key-mask-dot::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--nm-ink);
+    }
+
+    .nm-key-wrap.is-masked .nm-key {
+      color: transparent;
+      caret-color: transparent;
+    }
+
+    .nm-key-wrap.is-masked .nm-key-mask-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nm-key-wrap.is-error .nm-key {
+      box-shadow:
+        inset 4px 4px 9px rgb(var(--nm-dark) / 0.4),
+        inset -4px -4px 9px rgb(var(--nm-light) / 0.9),
+        0 0 0 2px rgba(217, 65, 54, 0.42);
+    }
+
+    .nm-unlock-wrap {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nm-unlock {
+      --tone: 0;
+      --press: 0;
+      width: 100%;
+      border: 0;
+      outline: none;
+      cursor: pointer;
+      border-radius: 48px;
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: color-mix(in oklab, #ffffff calc(var(--tone) * 100%), #3c4650);
+      background: color-mix(in oklab, var(--nm-ok) calc(var(--tone) * 100%), var(--nm-base));
+      box-shadow:
+        7px 7px 16px rgb(var(--nm-dark) / calc(0.54 - var(--tone) * 0.24)),
+        -7px -7px 16px rgb(var(--nm-light) / calc(0.92 - var(--tone) * 0.52)),
+        0 10px 24px rgba(22, 163, 94, calc(var(--tone) * 0.28));
+      transform: scale(calc(1 - var(--press) * 0.035));
+      transition: color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease, transform 0.14s ease;
+    }
+
+    .nm-unlock:active {
+      --press: 1;
+    }
+
+    .nm-unlock.is-ready,
+    .nm-unlock.is-open {
+      --tone: 1;
+    }
+
+    .nm-ring-readout {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--nm-muted);
+      min-height: 1.2em;
+      text-align: center;
+    }
+
+    .nm-ring-readout.is-error {
+      color: var(--nm-danger);
+      font-weight: 600;
+    }
+
+    .nm-ring-readout.is-ok {
+      color: var(--nm-ok-dark);
+      font-weight: 600;
+    }
+
+    .nm-utility-bar {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 8px;
+      color: #9ba4ae;
+      font-size: 0.78rem;
+    }
+
+    .nm-utility-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nm-utility-hint code {
+      background: rgba(255, 255, 255, 0.11);
+      color: #e7ebee;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nm-utility-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nm-ghost-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e7ebee;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nm-ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .nm-setup-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10010;
+      background: rgba(7, 9, 10, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .nm-setup-backdrop.is-open {
+      display: flex;
+    }
+
+    .nm-setup-modal {
+      width: 100%;
+      max-width: 430px;
+      background: var(--nm-base);
+      color: var(--nm-ink);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .nm-setup-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nm-setup-head h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .nm-setup-close {
+      border: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--nm-base);
+      color: var(--nm-ink);
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow:
+        3px 3px 7px rgb(var(--nm-dark) / 0.45),
+        -3px -3px 7px rgb(var(--nm-light) / 0.85);
+    }
+
+    .nm-setup-note {
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: #5a6570;
+      background: rgba(217, 65, 54, 0.08);
+      border-left: 3px solid var(--nm-danger);
+      padding: 8px 11px;
+      border-radius: 8px;
+    }
+
+    .nm-setup-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .nm-save-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--nm-ok);
+      cursor: pointer;
+    }
+
+    .nm-cancel-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--nm-ink);
+      background: var(--nm-base);
+      cursor: pointer;
+      box-shadow:
+        3px 3px 7px rgb(var(--nm-dark) / 0.42),
+        -3px -3px 7px rgb(var(--nm-light) / 0.85);
+    }
+
+    .nm-checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #4f5963;
+      padding-left: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .nm-lock-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 26px 20px;
+      }
+      .nm-lock-stage {
+        padding-right: 0;
+      }
+      .nm-lock-stage::after {
+        display: none;
+      }
+      .nm-lock-viewport {
+        width: 206px;
+        height: 242px;
+      }
+      .nm-lock {
+        transform: scale(0.84);
+        transform-origin: center center;
+      }
+      .nm-passcode-row {
+        gap: 7px;
+      }
+      .nm-key {
+        border-radius: 14px;
+        min-height: 44px;
+      }
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- 3D Neumorphic Soft UI Launch Lock Gate -->
+  <div class="nm-gate" id="nmGate" role="dialog" aria-modal="true" aria-label="Personal Store Lock Screen">
+    <div class="nm-stage-title">3D Neumorphic Soft UI</div>
+
+    <div class="nm-lock-card" id="nmLockCard">
+      <div class="nm-lock-stage" aria-hidden="true">
+        <div class="nm-lock-viewport">
+          <div class="nm-lock" id="nmLockRig">
+            <div class="nm-shackle-pivot" id="nmShackle">
+              <svg class="nm-shackle-svg" viewBox="0 0 132 118" fill="none">
+                <defs>
+                  <linearGradient id="nmShackleMetal" x1="0" y1="0" x2="132" y2="118" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f9fbfc" />
+                    <stop offset="32%" stop-color="#dfe5ea" />
+                    <stop offset="68%" stop-color="#c3ccd4" />
+                    <stop offset="100%" stop-color="#e9edf1" />
+                  </linearGradient>
+                  <linearGradient id="nmShackleHighlight" x1="20" y1="4" x2="90" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                    <stop offset="55%" stop-color="#ffffff" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M22 108 V56 C22 29.5 41.7 11 66 11 C90.3 11 110 29.5 110 56 V108" stroke="#9ea9b4" stroke-width="24" stroke-linecap="round" />
+                <path d="M22 108 V56 C22 29.5 41.7 11 66 11 C90.3 11 110 29.5 110 56 V108" stroke="url(#nmShackleMetal)" stroke-width="21" stroke-linecap="round" />
+                <path d="M20 96 V56 C20 31.5 39 14 66 14 C86 14 102 25 107 42" stroke="url(#nmShackleHighlight)" stroke-width="6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="nm-lock-body">
+              <div class="nm-dial-well">
+                <svg class="nm-rings-svg" id="nmRingsSvg" viewBox="0 0 168 168"></svg>
+                <div class="nm-core-scene">
+                  <div class="nm-core" id="nmLockCore">
+                    <div class="nm-core-face nm-core-front">
+                      <svg width="24" height="30" viewBox="0 0 24 30" fill="none">
+                        <circle cx="12" cy="10" r="6.2" fill="#182028" />
+                        <path d="M8.5 13 L6.8 26.5 C6.7 27.3 7.3 28 8.1 28 H15.9 C16.7 28 17.3 27.3 17.2 26.5 L15.5 13 Z" fill="#182028" />
+                      </svg>
+                    </div>
+                    <div class="nm-core-face nm-core-back">
+                      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M7 14.5 L11.8 19.2 L21 9.5" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nm-lock-status" id="nmLockStatus">
+          <span class="nm-status-dot"></span>
+          <span id="nmLockStatusText">Locked</span>
+        </div>
+      </div>
+
+      <div class="nm-form-panel">
+        <div class="nm-form-header">
+          <h1 id="nmStoreTitle">Set your password</h1>
+          <p id="nmStoreSubtitle">Create a 6-character password. Each character turns one ring.</p>
+        </div>
+
+        <div class="nm-field-group">
+          <label class="nm-field-label" for="nmWorkspaceInput">Store</label>
+          <input class="nm-field" id="nmWorkspaceInput" type="text" autocomplete="off" spellcheck="false" value="Personal Store" placeholder="your store" />
+        </div>
+
+        <div class="nm-field-group">
+          <label class="nm-field-label" id="nmPasscodeLabel">Password</label>
+          <div class="nm-passcode-row" id="nmPasscodeRow" role="group" aria-labelledby="nmPasscodeLabel"></div>
+        </div>
+
+        <div class="nm-unlock-wrap">
+          <button class="nm-unlock" id="nmUnlockBtn" type="button">Unlock</button>
+          <div class="nm-ring-readout" id="nmRingReadout" aria-live="polite">0 of 6 rings in line</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nm-utility-bar">
+      <div class="nm-utility-hint" id="nmHintWrap">
+        <span id="nmModeHintText">First-time setup: create your 6-character password</span>
+      </div>
+      <div class="nm-utility-actions">
+        <button class="nm-ghost-btn" id="nmSoundToggle" type="button" aria-pressed="true">Sound: On</button>
+        <button class="nm-ghost-btn" id="nmSetupBtn" type="button">Lock setup</button>
+      </div>
+    </div>
+
+    <div class="nm-setup-backdrop" id="nmSetupModal" role="dialog" aria-modal="true" aria-labelledby="nmSetupTitle">
+      <div class="nm-setup-modal">
+        <div class="nm-setup-head">
+          <h2 id="nmSetupTitle">Change Lock Password</h2>
+          <button class="nm-setup-close" id="nmCloseSetupBtn" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="nm-field-group">
+          <label class="nm-field-label" for="nmCfgStore">Store Name</label>
+          <input class="nm-field" id="nmCfgStore" type="text" maxlength="40" />
+        </div>
+        <div class="nm-field-group" id="nmCurPassWrap">
+          <label class="nm-field-label" for="nmCfgCurrentPasscode">Current Password</label>
+          <input class="nm-field" id="nmCfgCurrentPasscode" type="password" maxlength="6" placeholder="Enter current 6-char password" />
+        </div>
+        <div class="nm-field-group">
+          <label class="nm-field-label" for="nmCfgPasscode">New 6-Character Password</label>
+          <input class="nm-field" id="nmCfgPasscode" type="password" maxlength="6" placeholder="Enter new 6-char password" />
+        </div>
+        <div id="nmSetupErr" style="color:#d94136;font-size:0.78rem;min-height:1em;"></div>
+        <div class="nm-setup-note">
+          <strong>Security note:</strong> A browser-only launch password acts as a visual lock screen; use server-side authentication if storing highly sensitive data online.
+        </div>
+        <div class="nm-setup-row" style="justify-content:space-between;">
+          <button class="nm-cancel-btn" id="nmResetPassBtn" type="button" style="color:#d94136;">Reset setup</button>
+          <div style="display:flex;gap:8px;">
+            <button class="nm-cancel-btn" id="nmCancelSetupBtn" type="button">Cancel</button>
+            <button class="nm-save-btn" id="nmSaveSetupBtn" type="button">Save &amp; lock</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Hidden File Inputs -->
   <input id="inputAllFiles" type="file" multiple class="hidden" />
@@ -6253,12 +7042,16 @@
       }
 
       function lockApp() {
+        state.privateUnlocked = false;
+        if (typeof window.openNeumorphicStoreLock === 'function') {
+          window.openNeumorphicStoreLock();
+          return;
+        }
         if (!state.passwordRecord) {
           showToast('Set a password in Settings first.', 'warn');
           return;
         }
         state.appLocked = true;
-        state.privateUnlocked = false;
         $('appUnlockInput').value = '';
         $('appUnlockError').textContent = '';
         $('appLockScreen').classList.remove('hidden');
@@ -7369,6 +8162,672 @@ service firebase.storage {
       }
 
       window.addEventListener('load', init);
+    })();
+  </script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const NM_STORAGE_KEY = 'ps_neumorphic_lock_v2';
+      const NM_DEFAULT = {
+        storeName: 'Personal Store',
+        passcode: null // null => first-time setup mode (Set -> Confirm)
+      };
+
+      function nmLoadCfg() {
+        try {
+          const raw = localStorage.getItem(NM_STORAGE_KEY);
+          if (!raw) return { ...NM_DEFAULT };
+          const p = JSON.parse(raw);
+          const code = p && typeof p.passcode === 'string' && p.passcode.length === 6 ? p.passcode : null;
+          return {
+            storeName: String((p && p.storeName) || NM_DEFAULT.storeName),
+            passcode: code
+          };
+        } catch {
+          return { ...NM_DEFAULT };
+        }
+      }
+
+      function nmSaveCfg(cfg) {
+        try {
+          localStorage.setItem(NM_STORAGE_KEY, JSON.stringify(cfg));
+        } catch {}
+      }
+
+      function nmSpring(t, stiffness = 9, damping = 12) {
+        if (t <= 0) return 0;
+        const w = stiffness;
+        const z = Math.min(damping / (2 * Math.sqrt(w * w)), 0.96);
+        const wd = w * Math.sqrt(1 - z * z);
+        const env = Math.exp(-z * w * t);
+        return 1 - env * (Math.cos(wd * t) + (z / Math.sqrt(1 - z * z)) * Math.sin(wd * t));
+      }
+
+      let nmCfg = nmLoadCfg();
+      // Modes: 'create' (first time), 'confirm' (verify new code), 'unlock' (normal lock)
+      let mode = nmCfg.passcode ? 'unlock' : 'create';
+      let pendingCode = '';
+
+      const RING_COUNT = 6;
+      const START_ANGLES = [128, -96, 152, -134, 86, -112];
+      const RADII = [78, 69, 60, 51, 42, 33];
+
+      const nmGate = document.getElementById('nmGate');
+      const nmRingsSvg = document.getElementById('nmRingsSvg');
+      const nmPasscodeRow = document.getElementById('nmPasscodeRow');
+      const nmWorkspaceInput = document.getElementById('nmWorkspaceInput');
+      const nmStoreTitle = document.getElementById('nmStoreTitle');
+      const nmStoreSubtitle = document.getElementById('nmStoreSubtitle');
+      const nmUnlockBtn = document.getElementById('nmUnlockBtn');
+      const nmRingReadout = document.getElementById('nmRingReadout');
+      const nmLockStatus = document.getElementById('nmLockStatus');
+      const nmLockStatusText = document.getElementById('nmLockStatusText');
+      const nmLockRig = document.getElementById('nmLockRig');
+      const nmLockCore = document.getElementById('nmLockCore');
+      const nmShackle = document.getElementById('nmShackle');
+      const nmModeHintText = document.getElementById('nmModeHintText');
+
+      const ringEls = [];
+      const ringArcs = [];
+      const ringNotches = [];
+      const keyWraps = [];
+      const keyInputs = [];
+      const ringValues = Array(RING_COUNT).fill('');
+      const ringMatched = Array(RING_COUNT).fill(false);
+      const ringCurrentAngle = [...START_ANGLES];
+      const ringStartAngle = [...START_ANGLES];
+      const ringTargetAngle = [...START_ANGLES];
+      const ringAnimStart = Array(RING_COUNT).fill(0);
+      const maskTimers = Array(RING_COUNT).fill(null);
+
+      let isUnlocked = false;
+      let isRefusing = false;
+      let unlockStartSec = 0;
+      let refuseStartSec = 0;
+      let enterTimer = null;
+      let soundOn = true;
+      let audioCtx = null;
+
+      function getCtx() {
+        if (!soundOn) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTick(i, aligned) {
+        const ctx = getCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = aligned ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(aligned ? 520 + i * 56 : 260 + i * 22, now);
+        osc.frequency.exponentialRampToValueAtTime(aligned ? 780 + i * 40 : 180, now + 0.045);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      }
+
+      function playRefuse() {
+        const ctx = getCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [175, 132].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.045, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.13);
+        });
+      }
+
+      function playOpen() {
+        const ctx = getCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.075);
+          gain.gain.setValueAtTime(0.065, now + i * 0.075);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.075 + 0.36);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.075);
+          osc.stop(now + i * 0.075 + 0.38);
+        });
+      }
+
+      function buildRings() {
+        const NS = 'http://www.w3.org/2000/svg';
+        nmRingsSvg.innerHTML = '';
+        ringEls.length = 0;
+        ringArcs.length = 0;
+        ringNotches.length = 0;
+
+        const guide = document.createElementNS(NS, 'line');
+        guide.setAttribute('x1', '84');
+        guide.setAttribute('y1', '2');
+        guide.setAttribute('x2', '84');
+        guide.setAttribute('y2', '22');
+        guide.setAttribute('stroke', 'rgba(130, 142, 154, 0.25)');
+        guide.setAttribute('stroke-width', '1.5');
+        guide.setAttribute('stroke-linecap', 'round');
+        nmRingsSvg.appendChild(guide);
+
+        RADII.forEach((r, i) => {
+          const g = document.createElementNS(NS, 'g');
+          g.setAttribute('class', 'nm-ring-group');
+
+          const track = document.createElementNS(NS, 'circle');
+          track.setAttribute('cx', '84');
+          track.setAttribute('cy', '84');
+          track.setAttribute('r', String(r));
+          track.setAttribute('fill', 'none');
+          track.setAttribute('stroke', 'rgba(148, 160, 172, 0.26)');
+          track.setAttribute('stroke-width', '5.5');
+          track.setAttribute('stroke-dasharray', `${(2 * Math.PI * r) - 10} 10`);
+          track.setAttribute('transform', 'rotate(-90 84 84)');
+          g.appendChild(track);
+
+          const arc = document.createElementNS(NS, 'circle');
+          arc.setAttribute('cx', '84');
+          arc.setAttribute('cy', '84');
+          arc.setAttribute('r', String(r));
+          arc.setAttribute('fill', 'none');
+          arc.setAttribute('stroke', '#d94136');
+          arc.setAttribute('stroke-width', '2.6');
+          arc.setAttribute('stroke-linecap', 'round');
+          const seg = Math.max(12, 24 - i * 1.4);
+          arc.setAttribute('stroke-dasharray', `${seg} ${2 * Math.PI * r}`);
+          arc.setAttribute('stroke-dashoffset', String(seg / 2));
+          arc.setAttribute('transform', 'rotate(-90 84 84)');
+          arc.setAttribute('class', 'nm-ring-arc');
+          g.appendChild(arc);
+
+          const notch = document.createElementNS(NS, 'rect');
+          notch.setAttribute('x', '82.6');
+          notch.setAttribute('y', String(84 - r - 3.6));
+          notch.setAttribute('width', '2.8');
+          notch.setAttribute('height', '7.2');
+          notch.setAttribute('rx', '1.4');
+          notch.setAttribute('fill', '#d94136');
+          notch.setAttribute('class', 'nm-ring-notch');
+          g.appendChild(notch);
+
+          for (let t = 0; t < 4; t++) {
+            const ang = (t * 90 + 45) * (Math.PI / 180);
+            const tick = document.createElementNS(NS, 'line');
+            tick.setAttribute('x1', (84 + Math.cos(ang) * (r - 1.5)).toFixed(1));
+            tick.setAttribute('y1', (84 + Math.sin(ang) * (r - 1.5)).toFixed(1));
+            tick.setAttribute('x2', (84 + Math.cos(ang) * (r + 1.5)).toFixed(1));
+            tick.setAttribute('y2', (84 + Math.sin(ang) * (r + 1.5)).toFixed(1));
+            tick.setAttribute('stroke', 'rgba(120, 134, 148, 0.34)');
+            tick.setAttribute('stroke-width', '1');
+            g.appendChild(tick);
+          }
+
+          nmRingsSvg.appendChild(g);
+          ringEls.push(g);
+          ringArcs.push(arc);
+          ringNotches.push(notch);
+        });
+      }
+
+      function buildKeys() {
+        nmPasscodeRow.innerHTML = '';
+        keyWraps.length = 0;
+        keyInputs.length = 0;
+        for (let i = 0; i < RING_COUNT; i++) {
+          const wrap = document.createElement('div');
+          wrap.className = 'nm-key-wrap';
+          const inp = document.createElement('input');
+          inp.className = 'nm-key';
+          inp.type = 'text';
+          inp.maxLength = 1;
+          inp.autocomplete = 'off';
+          inp.spellcheck = false;
+          inp.setAttribute('aria-label', `Password character ${i + 1}`);
+          const dot = document.createElement('span');
+          dot.className = 'nm-key-mask-dot';
+          dot.setAttribute('aria-hidden', 'true');
+
+          inp.addEventListener('input', (e) => {
+            if (isUnlocked) return;
+            const val = (e.target.value || '').slice(-1);
+            e.target.value = val;
+            setChar(i, val, performance.now() / 1000);
+            updateUI();
+            if (val && i < RING_COUNT - 1) keyInputs[i + 1].focus();
+          });
+
+          inp.addEventListener('keydown', (e) => {
+            if (isUnlocked) {
+              if (e.key === 'Enter') revealPersonalStore();
+              return;
+            }
+            if (e.key === 'Backspace') {
+              if (!inp.value && i > 0) {
+                e.preventDefault();
+                keyInputs[i - 1].value = '';
+                setChar(i - 1, '', performance.now() / 1000);
+                keyInputs[i - 1].focus();
+                updateUI();
+              } else {
+                setTimeout(() => {
+                  if (!inp.value) {
+                    setChar(i, '', performance.now() / 1000);
+                    updateUI();
+                  }
+                }, 0);
+              }
+            } else if (e.key === 'ArrowLeft' && i > 0) {
+              e.preventDefault();
+              keyInputs[i - 1].focus();
+            } else if (e.key === 'ArrowRight' && i < RING_COUNT - 1) {
+              e.preventDefault();
+              keyInputs[i + 1].focus();
+            } else if (e.key === 'Enter') {
+              e.preventDefault();
+              handlePrimaryAction();
+            }
+          });
+
+          inp.addEventListener('paste', (e) => {
+            if (isUnlocked) return;
+            const txt = (e.clipboardData || window.clipboardData).getData('text').trim();
+            if (!txt) return;
+            e.preventDefault();
+            const nowSec = performance.now() / 1000;
+            for (let k = 0; k < txt.length && i + k < RING_COUNT; k++) {
+              keyInputs[i + k].value = txt[k];
+              setChar(i + k, txt[k], nowSec + k * 0.04, 220);
+            }
+            keyInputs[Math.min(i + txt.length, RING_COUNT - 1)].focus();
+            updateUI();
+          });
+
+          inp.addEventListener('focus', () => inp.select());
+
+          wrap.appendChild(inp);
+          wrap.appendChild(dot);
+          nmPasscodeRow.appendChild(wrap);
+          keyWraps.push(wrap);
+          keyInputs.push(inp);
+        }
+      }
+
+      function clearKeys() {
+        const nowSec = performance.now() / 1000;
+        for (let i = 0; i < RING_COUNT; i++) {
+          keyInputs[i].disabled = false;
+          keyInputs[i].value = '';
+          setChar(i, '', nowSec + i * 0.02, 0);
+          keyWraps[i].classList.remove('is-error', 'is-masked');
+        }
+      }
+
+      function applyModeCopy() {
+        nmWorkspaceInput.value = nmCfg.storeName || 'Personal Store';
+        if (mode === 'create') {
+          nmStoreTitle.textContent = 'Set your password';
+          nmStoreSubtitle.textContent = 'Choose a 6-character password to lock your Personal Store.';
+          nmModeHintText.textContent = 'Step 1 of 2: Set your 6-character password';
+        } else if (mode === 'confirm') {
+          nmStoreTitle.textContent = 'Confirm password';
+          nmStoreSubtitle.textContent = 'Re-enter your 6-character password to save and open your store.';
+          nmModeHintText.textContent = 'Step 2 of 2: Confirm the password you just entered';
+        } else {
+          nmStoreTitle.textContent = 'Open the store';
+          nmStoreSubtitle.textContent = 'Every character turns one ring. Line up all six and it opens.';
+          nmModeHintText.textContent = 'Enter your saved password to unlock';
+        }
+      }
+
+      function updateRingColors() {
+        const filled = ringValues.filter(Boolean).length;
+        const allAligned = mode === 'create'
+          ? filled === RING_COUNT
+          : ringMatched.filter(Boolean).length === RING_COUNT || isUnlocked;
+
+        for (let i = 0; i < RING_COUNT; i++) {
+          let color = '#d94136';
+          if (allAligned || isUnlocked) color = '#16a35e';
+          else if (ringValues[i].length > 0) color = '#222b35';
+          ringArcs[i].setAttribute('stroke', color);
+          ringNotches[i].setAttribute('fill', color);
+        }
+      }
+
+      function getTargetCode() {
+        if (mode === 'confirm') return pendingCode;
+        if (mode === 'unlock') return nmCfg.passcode || '';
+        return '';
+      }
+
+      function setChar(i, ch, nowSec, maskDelay = 260) {
+        ringValues[i] = ch;
+        const has = ch.length > 0;
+        const expected = getTargetCode()[i] || '';
+        const ok = mode === 'create'
+          ? has
+          : (has && ch.toLowerCase() === expected.toLowerCase());
+        ringMatched[i] = ok;
+        clearTimeout(maskTimers[i]);
+        keyWraps[i].classList.remove('is-error');
+
+        if (has) {
+          keyInputs[i].classList.add('is-filled');
+          keyWraps[i].classList.remove('is-masked');
+          maskTimers[i] = setTimeout(() => {
+            if (ringValues[i]) keyWraps[i].classList.add('is-masked');
+          }, maskDelay);
+          ringStartAngle[i] = ringCurrentAngle[i];
+          ringTargetAngle[i] = ok ? 0 : ((i % 2 === 0 ? 1 : -1) * 18);
+          ringAnimStart[i] = nowSec;
+          playTick(i, ok);
+        } else {
+          keyInputs[i].classList.remove('is-filled');
+          keyWraps[i].classList.remove('is-masked');
+          ringStartAngle[i] = ringCurrentAngle[i];
+          ringTargetAngle[i] = START_ANGLES[i];
+          ringAnimStart[i] = nowSec;
+        }
+        updateRingColors();
+      }
+
+      function updateUI(customMsg = '', msgMode = '') {
+        const filled = ringValues.filter(Boolean).length;
+        const aligned = ringMatched.filter(Boolean).length;
+
+        if (isUnlocked) {
+          nmRingReadout.textContent = 'Store is open — entering...';
+          nmRingReadout.className = 'nm-ring-readout is-ok';
+          nmLockStatus.classList.add('is-open');
+          nmLockStatusText.textContent = 'Open';
+          nmUnlockBtn.textContent = 'Welcome in';
+          nmUnlockBtn.classList.add('is-ready', 'is-open');
+          return;
+        }
+
+        nmLockStatus.classList.remove('is-open');
+        nmLockStatusText.textContent = mode === 'unlock' ? 'Locked' : 'Setup';
+        nmUnlockBtn.classList.remove('is-open');
+
+        if (mode === 'create') {
+          nmUnlockBtn.textContent = 'Continue';
+          nmUnlockBtn.classList.toggle('is-ready', filled === RING_COUNT);
+        } else if (mode === 'confirm') {
+          nmUnlockBtn.textContent = 'Save & open store';
+          nmUnlockBtn.classList.toggle('is-ready', filled === RING_COUNT && aligned === RING_COUNT);
+        } else {
+          nmUnlockBtn.textContent = 'Unlock';
+          nmUnlockBtn.classList.toggle('is-ready', filled === RING_COUNT && aligned === RING_COUNT);
+        }
+
+        if (customMsg) {
+          nmRingReadout.textContent = customMsg;
+          nmRingReadout.className = `nm-ring-readout ${msgMode}`;
+          return;
+        }
+
+        if (mode === 'create') {
+          nmRingReadout.textContent = filled === RING_COUNT
+            ? 'Password ready — tap Continue to confirm'
+            : `${filled} of ${RING_COUNT} characters entered`;
+          nmRingReadout.className = filled === RING_COUNT ? 'nm-ring-readout is-ok' : 'nm-ring-readout';
+        } else if (mode === 'confirm') {
+          nmRingReadout.textContent = filled === RING_COUNT && aligned === RING_COUNT
+            ? 'Password matches — tap Save & open store'
+            : `${filled} of ${RING_COUNT} rings in line`;
+          nmRingReadout.className = filled === RING_COUNT && aligned === RING_COUNT ? 'nm-ring-readout is-ok' : 'nm-ring-readout';
+        } else {
+          nmRingReadout.textContent = filled === RING_COUNT && aligned === RING_COUNT
+            ? 'All six rings in line'
+            : `${filled} of ${RING_COUNT} rings in line`;
+          nmRingReadout.className = filled === RING_COUNT && aligned === RING_COUNT ? 'nm-ring-readout is-ok' : 'nm-ring-readout';
+        }
+      }
+
+      function revealPersonalStore() {
+        clearTimeout(enterTimer);
+        nmGate.classList.add('nm-hidden');
+        document.body.style.overflow = '';
+      }
+
+      function triggerRefuse(message) {
+        isRefusing = true;
+        refuseStartSec = performance.now() / 1000;
+        playRefuse();
+        updateUI(message, 'is-error');
+        for (let i = 0; i < RING_COUNT; i++) {
+          if (!ringMatched[i] || !ringValues[i]) keyWraps[i].classList.add('is-error');
+        }
+        const firstBad = ringMatched.findIndex((m, idx) => !m || !ringValues[idx]);
+        if (firstBad >= 0) keyInputs[firstBad].focus();
+      }
+
+      function handlePrimaryAction() {
+        if (isUnlocked) {
+          revealPersonalStore();
+          return;
+        }
+        const entered = ringValues.join('');
+
+        if (mode === 'create') {
+          if (entered.length < RING_COUNT) {
+            triggerRefuse('Enter all 6 characters first');
+            return;
+          }
+          pendingCode = entered;
+          mode = 'confirm';
+          nmCfg.storeName = nmWorkspaceInput.value.trim() || 'Personal Store';
+          applyModeCopy();
+          clearKeys();
+          updateRingColors();
+          updateUI('Now re-enter the password to confirm');
+          playTick(5, true);
+          keyInputs[0].focus();
+          return;
+        }
+
+        if (mode === 'confirm') {
+          if (entered.length < RING_COUNT || entered.toLowerCase() !== pendingCode.toLowerCase()) {
+            triggerRefuse('Passwords do not match — try again');
+            return;
+          }
+          nmCfg.storeName = nmWorkspaceInput.value.trim() || 'Personal Store';
+          nmCfg.passcode = pendingCode;
+          pendingCode = '';
+          nmSaveCfg(nmCfg);
+          mode = 'unlock';
+          // Celebrate and open!
+          isUnlocked = true;
+          isRefusing = false;
+          unlockStartSec = performance.now() / 1000;
+          keyInputs.forEach(inp => (inp.disabled = true));
+          nmWorkspaceInput.disabled = true;
+          updateRingColors();
+          updateUI();
+          playOpen();
+          clearTimeout(enterTimer);
+          enterTimer = setTimeout(revealPersonalStore, 1100);
+          return;
+        }
+
+        // Normal Unlock mode
+        const aligned = ringMatched.filter(Boolean).length;
+        if (aligned === RING_COUNT) {
+          isUnlocked = true;
+          isRefusing = false;
+          unlockStartSec = performance.now() / 1000;
+          keyInputs.forEach(inp => (inp.disabled = true));
+          nmWorkspaceInput.disabled = true;
+          updateRingColors();
+          updateUI();
+          playOpen();
+          clearTimeout(enterTimer);
+          enterTimer = setTimeout(revealPersonalStore, 1100);
+        } else {
+          triggerRefuse('Not yet, the rings are out of line');
+        }
+      }
+
+      function showNeumorphicGate() {
+        clearTimeout(enterTimer);
+        isUnlocked = false;
+        isRefusing = false;
+        nmCfg = nmLoadCfg();
+        mode = nmCfg.passcode ? 'unlock' : 'create';
+        pendingCode = '';
+        nmWorkspaceInput.disabled = false;
+        applyModeCopy();
+        clearKeys();
+        updateRingColors();
+        updateUI();
+        nmGate.classList.remove('nm-hidden');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+          if (!isUnlocked && keyInputs[0]) keyInputs[0].focus();
+        }, 120);
+      }
+
+      // Exposed globally so Personal Store's "Lock App" button opens this lock screen
+      window.openNeumorphicStoreLock = showNeumorphicGate;
+
+      function animate(ms) {
+        const nowSec = ms / 1000;
+        for (let i = 0; i < RING_COUNT; i++) {
+          const dt = nowSec - ringAnimStart[i];
+          const k = ringAnimStart[i] > 0 ? nmSpring(dt, 8.5, 11.5) : 1;
+          const angle = ringStartAngle[i] + (ringTargetAngle[i] - ringStartAngle[i]) * k;
+          ringCurrentAngle[i] = angle;
+          ringEls[i].style.transform = `rotate(${angle.toFixed(2)}deg)`;
+        }
+        if (isUnlocked) {
+          const t = Math.max(0, nowSec - unlockStartSec);
+          const flip = nmSpring(t, 6, 7);
+          const pop = nmSpring(t - 0.12, 7, 12);
+          const swing = nmSpring(t - 0.3, 5, 6);
+          nmLockCore.style.transform = `rotateY(${(180 * flip).toFixed(2)}deg)`;
+          nmShackle.style.transform = `translateY(${(-28 * pop).toFixed(2)}px) rotateY(${(-38 * swing).toFixed(2)}deg)`;
+        } else {
+          nmLockCore.style.transform = 'rotateY(0deg)';
+          nmShackle.style.transform = 'translateY(0px) rotateY(0deg)';
+        }
+        if (isRefusing) {
+          const t = nowSec - refuseStartSec;
+          if (t > 0.72) {
+            isRefusing = false;
+            nmLockRig.style.transform = '';
+          } else {
+            const shake = Math.exp(-5.5 * t) * Math.sin(t * 38);
+            nmLockRig.style.transform = `translateX(${(shake * 11).toFixed(2)}px) rotate(${(shake * 1.4).toFixed(2)}deg)`;
+          }
+        } else {
+          nmLockRig.style.transform = '';
+        }
+        requestAnimationFrame(animate);
+      }
+
+      // Wire controls
+      nmUnlockBtn.addEventListener('click', handlePrimaryAction);
+      document.getElementById('nmSoundToggle').addEventListener('click', (e) => {
+        soundOn = !soundOn;
+        e.currentTarget.setAttribute('aria-pressed', String(soundOn));
+        e.currentTarget.textContent = `Sound: ${soundOn ? 'On' : 'Off'}`;
+      });
+
+      // Setup / Change Passcode Modal
+      const nmSetupModal = document.getElementById('nmSetupModal');
+      const nmCfgStore = document.getElementById('nmCfgStore');
+      const nmCurPassWrap = document.getElementById('nmCurPassWrap');
+      const nmCfgCurrentPasscode = document.getElementById('nmCfgCurrentPasscode');
+      const nmCfgPasscode = document.getElementById('nmCfgPasscode');
+      const nmSetupErr = document.getElementById('nmSetupErr');
+      const nmResetPassBtn = document.getElementById('nmResetPassBtn');
+
+      function closeSetup() {
+        nmSetupModal.classList.remove('is-open');
+      }
+
+      document.getElementById('nmSetupBtn').addEventListener('click', () => {
+        nmCfgStore.value = nmCfg.storeName || 'Personal Store';
+        nmCfgCurrentPasscode.value = '';
+        nmCfgPasscode.value = '';
+        nmSetupErr.textContent = '';
+        const hasPass = Boolean(nmCfg.passcode);
+        nmCurPassWrap.style.display = hasPass ? 'flex' : 'none';
+        nmResetPassBtn.style.display = hasPass ? 'inline-flex' : 'none';
+        nmSetupModal.classList.add('is-open');
+      });
+      document.getElementById('nmCloseSetupBtn').addEventListener('click', closeSetup);
+      document.getElementById('nmCancelSetupBtn').addEventListener('click', closeSetup);
+      nmSetupModal.addEventListener('click', (e) => {
+        if (e.target === nmSetupModal) closeSetup();
+      });
+
+      nmResetPassBtn.addEventListener('click', () => {
+        if (nmCfg.passcode && nmCfgCurrentPasscode.value.trim().toLowerCase() !== nmCfg.passcode.toLowerCase()) {
+          nmSetupErr.textContent = 'Enter your current password first to reset.';
+          nmCfgCurrentPasscode.focus();
+          return;
+        }
+        nmCfg = { ...nmCfg, passcode: null };
+        nmSaveCfg(nmCfg);
+        closeSetup();
+        showNeumorphicGate();
+      });
+
+      document.getElementById('nmSaveSetupBtn').addEventListener('click', () => {
+        if (nmCfg.passcode) {
+          const cur = nmCfgCurrentPasscode.value.trim();
+          if (cur.toLowerCase() !== nmCfg.passcode.toLowerCase()) {
+            nmSetupErr.textContent = 'Current password is incorrect.';
+            nmCfgCurrentPasscode.focus();
+            return;
+          }
+        }
+        const nextCode = nmCfgPasscode.value.trim();
+        if (nextCode.length !== 6) {
+          nmSetupErr.textContent = 'New password must be exactly 6 characters.';
+          nmCfgPasscode.focus();
+          return;
+        }
+        nmCfg = {
+          storeName: nmCfgStore.value.trim() || 'Personal Store',
+          passcode: nextCode
+        };
+        nmSaveCfg(nmCfg);
+        closeSetup();
+        showNeumorphicGate();
+      });
+
+      // Boot lock gate immediately on launch
+      document.body.style.overflow = 'hidden';
+      buildRings();
+      buildKeys();
+      applyModeCopy();
+      updateRingColors();
+      updateUI();
+      requestAnimationFrame(animate);
     })();
   </script>
 </body>
